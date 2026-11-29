@@ -1,6 +1,13 @@
 name: Daily free China news collection
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'scripts/**'
+      - 'config/**'
+      - 'tests/**'
   schedule:
     # 00:00 UTC = 08:00 Asia/Singapore (UTC+8)
     - cron: "0 0 * * *"
