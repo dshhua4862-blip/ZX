@@ -19,6 +19,7 @@ NOW = datetime.now(UTC)
 CUTOFF = NOW - timedelta(days=int(CONFIG.get("max_age_days", 7)))
 CHINA_TERMS = re.compile(r"中国|我国|中方|北京|上海|中国队|中企|中资|国内|国家|全国|对华|涉华|华人")
 CATEGORY_RULES = [
+    ("国防科技公开信息", r"国防|军工|军用|武器装备|导弹|军民融合|国防科工"),
     ("半导体", r"芯片|半导体|集成电路|晶圆|光刻|存储器"),
     ("科技与人工智能", r"人工智能|大模型|\bAI\b|算法|算力|量子|机器人|智能制造"),
     ("航天航空", r"航天|航空|卫星|火箭|飞船|空间站|民航"),
@@ -115,7 +116,7 @@ def get_items(xml_bytes, source, max_items):
             continue
         if published < CUTOFF or published > NOW + timedelta(hours=2):
             continue
-        if not CHINA_TERMS.search(title + " " + summary):
+        if not source.get("assume_china_related", False) and not CHINA_TERMS.search(title + " " + summary):
             continue
         found.append({
             "title": title[:300],
