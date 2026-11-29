@@ -2,7 +2,7 @@ name: Daily free China news collection
 
 on:
   schedule:
-    # 00:00 UTC = 08:00 Asia/Singapore
+    # 00:00 UTC = 08:00 Asia/Singapore (UTC+8)
     - cron: "0 0 * * *"
   workflow_dispatch:
 
@@ -27,6 +27,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Run parser and classification tests
+        run: python -m unittest discover -s tests -v
 
       - name: Collect public RSS feeds
         run: python scripts/collect.py
