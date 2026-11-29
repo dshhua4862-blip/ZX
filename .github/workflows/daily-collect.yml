@@ -51,5 +51,6 @@ jobs:
             echo "No collection output changes to commit."
           else
             git commit -m "chore: daily free RSS collection"
+            git pull --rebase origin main
             git push
           fi
