@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Free RSS collector. Discovery only: never claims source text was fact-checked."""
+from __future__ import annotations
+import hashlib, html, json, re, sys, time
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.error import URLError, HTTPError
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
+SEEN_PATH = ROOT / "state/seen.json"
+OUT = ROOT / "output"
+UTC = timezone.utc
+NOW = datetime.now(UTC)
+CUTOFF = NOW - timedelta(days=int(CONFIG.get("max_age_days", 7)))
+CHINA_TERMS = re.compile(r"中国|我国|中方|北京|上海|中国队|中企|中资|国内|国家|全国|对华|涉华|华人")
+CATEGORY_RULES = [
+    ("半导体", r"芯片|半导体|集成电路|晶圆|光刻|存储器"),
+    ("科技与人工智能", r"人工智能|大模型|\bAI\b|算法|算力|量子|机器人|智能制造"),
+    ("航天航空", r"航天|航空|卫星|火箭|飞船|空间站|民航"),
+    ("医疗与生命科学", r"医疗|医院|药物|疫苗|临床|疾病|生命科学|健康"),
+    ("新能源与环境", r"新能源|光伏|风电|储能|电池|氢能|碳排放|生态环境"),
+    ("农业与粮食安全", r"农业|粮食|种业|农产品|耕地|农机|畜牧"),
+    ("制造业", r"制造业|工业|装备|工厂|产能|汽车|机床|工业软件"),
+    ("经济金融与贸易", r"经济|金融|贸易|出口|进口|关税|央行|股市|外贸|投资"),
+    ("教育与科学研究", r"教育|高校|大学|科研|研究院|论文|实验室|科学家"),
+    ("文化与体育", r"文化|体育|电影|赛事|运动员|文旅|出版"),
+    ("国际合作与外交", r"外交|中方|中国与|合作|峰会|联合国|国际会议|双边"),
+]
+
+def text_of(node):
+    if node is None:
+        return ""
+    value = "".join(node.itertext())
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
+
+def child_text(node, names):
+    for child in list(node):
+        local = child.tag.rsplit("}", 1)[-1].lower()
+        if local in names:
+            if local == "link":
+                href = child.attrib.get("href")
+                if href:
+                    return href.strip()
+            return text_of(child)
+    return ""
+
+def parse_date(raw):
+    if not raw:
+        return None
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=UTC)
+        return dt.astimezone(UTC)
+    except (TypeError, ValueError, OverflowError):
+        try:
+            return datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(UTC)
+        except ValueError:
+            return None
+
+def norm_title(value):
+    return re.sub(r"[\W_]+", "", value.lower(), flags=re.UNICODE)[:240]
+
+def category_for(title, summary, fallback):
+    content = title + " " + summary
+    for category, pattern in CATEGORY_RULES:
+        if re.search(pattern, content, re.I):
+            return category
+    return fallback
+
+def achievement_status(title, summary):
+    content = title + " " + summary
+    if re.search(r"计划|拟|将于|预计|有望|目标是|规划建设", content):
+        return "未来计划"
+    if re.search(r"正在建设|持续推进|加快推进|在建|试运行|开展试验|进入测试", content):
+        return "进行中项目"
+    if re.search(r"成功|实现|建成|投产|正式开通|正式上线|发布|突破|首个|首次", content):
+        return "已实现成果"
+    return "政策/事件"
+
+def importance(title, summary, published):
+    hours = max(0.0, (NOW - published).total_seconds() / 3600)
+    score = 25 + (35 if hours <= 24 else 25 if hours <= 72 else 12 if hours <= 168 else 0)
+    content = title + " " + summary
+    if re.search(r"首次|首个|突破|建成|投产|发布|签署|出台|增长|下降|亿元|万亿元|量产|发射|临床", content):
+        score += 15
+    if re.search(r"国务院|国家|全国|重大|战略|核心技术|关键技术", title):
+        score += 10
+    return min(score, 85)
+
+def get_items(xml_bytes, source, max_items):
+    root = ET.fromstring(xml_bytes)
+    found = []
+    for item in root.iter():
+        local = item.tag.rsplit("}", 1)[-1].lower()
+        if local not in ("item", "entry"):
+            continue
+        title = child_text(item, {"title"})
+        link = child_text(item, {"link"})
+        summary = child_text(item, {"description", "summary", "encoded", "content"})
+        date_raw = child_text(item, {"pubdate", "published", "updated", "date"})
+        published = parse_date(date_raw)
+        if not title or not link or not published:
+            continue
+        parsed = urlparse(link)
+        allowed = set(source["allowed_hosts"])
+        if parsed.scheme != "https" or parsed.hostname not in allowed:
+            continue
+        if not re.match(source["article_path"], parsed.path):
+            continue
+        if published < CUTOFF or published > NOW + timedelta(hours=2):
+            continue
+        if not CHINA_TERMS.search(title + " " + summary):
+            continue
+        found.append({
+            "title": title[:300],
+            "url": link,
+            "summary": summary[:1200],
+            "published_at": published.isoformat(),
+            "source_name": source["name"],
+            "category": category_for(title, summary, source["category"]),
+            "achievement_status": achievement_status(title, summary),
+            "importance_score": importance(title, summary, published),
+            "verification_status": "待核验",
+            "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+        })
+        if len(found) >= max_items:
+            break
+    return found
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    SEEN_PATH.parent.mkdir(exist_ok=True)
+    try:
+        seen = json.loads(SEEN_PATH.read_text(encoding="utf-8"))
+        if not isinstance(seen, dict):
+            seen = {}
+    except (FileNotFoundError, json.JSONDecodeError):
+        seen = {}
+    errors, collected = [], []
+    feed_stats = []
+    for source in CONFIG["feeds"]:
+        try:
+            req = Request(source["url"], headers={"User-Agent": "ChinaResearchDeskFreeRSS/1.0", "Accept": "application/rss+xml, application/xml, text/xml"})
+            with urlopen(req, timeout=18) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status}")
+                data = response.read(3_000_000)
+            items = get_items(data, source, int(CONFIG.get("max_items_per_feed", 30)))
+            added = 0
+            for item in items:
+                key = hashlib.sha256(norm_title(item["title"]).encode("utf-8")).hexdigest()
+                if not key.strip() or key in seen:
+                    continue
+                seen[key] = item["published_at"]
+                item["dedupe_key"] = key
+                collected.append(item)
+                added += 1
+            feed_stats.append({"source": source["name"], "items_eligible": len(items), "new_items": added, "status": "ok"})
+        except (HTTPError, URLError, TimeoutError, ET.ParseError, OSError, RuntimeError, ValueError) as exc:
+            message = str(exc)[:240]
+            errors.append({"source": source["name"], "error": message})
+            feed_stats.append({"source": source["name"], "status": "failed", "error": message})
+    collected.sort(key=lambda x: (x["published_at"], x["importance_score"]), reverse=True)
+    # Keep dedupe state bounded to the most recent 120 days.
+    seen = {key: date for key, date in seen.items() if date >= (NOW - timedelta(days=120)).isoformat()}
+    SEEN_PATH.write_text(json.dumps(seen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    payload = {
+        "generated_at": NOW.isoformat(),
+        "timezone": "UTC",
+        "local_schedule_timezone": "Asia/Singapore",
+        "window_days": int(CONFIG.get("max_age_days", 7)),
+        "items_count": len(collected),
+        "verification_scope": "RSS discovery only; no claim of full-text fact verification",
+        "feeds": feed_stats,
+        "errors": errors,
+        "items": collected,
+    }
+    (OUT / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    lines = ["# 免费RSS采集报告", "", f"- 生成时间（UTC）：{NOW.isoformat()}", f"- 新增条目：{len(collected)}", f"- 失败来源：{len(errors)}", "- 事实核验状态：待核验（RSS线索不等于正文事实核验）", "", "## 来源运行情况", ""]
+    for row in feed_stats:
+        lines.append(f"- {row['source']}：{row['status']}，新增 {row.get('new_items', 0)} 条" + (f"；错误：{row.get('error')}" if row.get("error") else ""))
+    lines += ["", "## 新增资讯", ""]
+    for item in collected:
+        lines += [f"### {item['title']}", f"- 日期：{item['published_at']}", f"- 分类：{item['category']}", f"- 来源：{item['source_name']}", f"- 初评分：{item['importance_score']}", f"- 状态：{item['achievement_status']}；{item['verification_status']}", f"- 原文：{item['url']}", f"- 摘要：{item['summary'] or 'RSS未提供摘要'}", ""]
+    (OUT / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(json.dumps({"feeds": len(feed_stats), "new_items": len(collected), "failed_feeds": len(errors)}, ensure_ascii=False))
+    # A partial source outage should be visible, but should not discard valid results.
+    if len(errors) == len(CONFIG["feeds"]):
+        sys.exit("All RSS sources failed; see output/latest.json")
+
+if __name__ == "__main__":
+    main()
