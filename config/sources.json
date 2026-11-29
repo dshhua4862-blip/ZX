@@ -15,7 +15,7 @@
     {
       "name": "中新网中国新闻",
       "url": "https://www.chinanews.com.cn/rss/china.xml",
-      "category": "国际合作与外交",
+      "category": "综合要闻",
       "allowed_hosts": [
         "www.chinanews.com.cn",
         "chinanews.com.cn"
@@ -55,7 +55,7 @@
     {
       "name": "中新网国际新闻",
       "url": "https://www.chinanews.com.cn/rss/world.xml",
-      "category": "国际合作与外交",
+      "category": "综合要闻",
       "allowed_hosts": [
         "www.chinanews.com.cn",
         "chinanews.com.cn"
@@ -91,6 +91,52 @@
         "chinanews.com.cn"
       ],
       "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "国家统计局最新发布",
+      "url": "https://www.stats.gov.cn/sj/zxfb/rss.xml",
+      "category": "经济金融与贸易",
+      "allowed_hosts": [
+        "www.stats.gov.cn",
+        "stats.gov.cn"
+      ],
+      "article_path": "^/.+\\.html$",
+      "assume_china_related": true
+    },
+    {
+      "name": "国家统计局数据解读",
+      "url": "https://www.stats.gov.cn/sj/sjjd/rss.xml",
+      "category": "经济金融与贸易",
+      "allowed_hosts": [
+        "www.stats.gov.cn",
+        "stats.gov.cn"
+      ],
+      "article_path": "^/.+\\.html$",
+      "assume_china_related": true
+    },
+    {
+      "name": "国家国防科工局工作动态",
+      "url": "https://www.sastind.gov.cn/n10118180/rss.xml",
+      "category": "国防科技公开信息",
+      "allowed_hosts": [
+        "www.sastind.gov.cn",
+        "sastind.gov.cn"
+      ],
+      "article_path": "^/n\\d+/n\\d+/c\\d+/content\\.html$",
+      "assume_china_related": true
+    },
+    {
+      "name": "国家国防科工局政策法规",
+      "url": "https://www.sastind.gov.cn/n10086167/n10086221/rss.xml",
+      "category": "国防科技公开信息",
+      "allowed_hosts": [
+        "www.sastind.gov.cn",
+        "sastind.gov.cn",
+        "www.gov.cn",
+        "gov.cn"
+      ],
+      "article_path": "^/.+\\.html$",
+      "assume_china_related": true
     }
   ]
 }
