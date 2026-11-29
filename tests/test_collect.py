@@ -1,0 +1,54 @@
+import importlib.util
+import unittest
+from datetime import datetime, timezone, timedelta
+
+SPEC = importlib.util.spec_from_file_location("collector", "scripts/collect.py")
+collector = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(collector)
+
+class CollectorTests(unittest.TestCase):
+    def test_normalize_title(self):
+        self.assertEqual(collector.norm_title("中国：AI，发展！"), collector.norm_title("中国 AI 发展"))
+
+    def test_parse_rss_date(self):
+        dt = collector.parse_date("Sun, 29 Nov 2026 08:00:00 +0800")
+        self.assertIsNotNone(dt)
+        self.assertEqual(dt.isoformat(), "2026-11-29T00:00:00+00:00")
+
+    def test_parse_invalid_date(self):
+        self.assertIsNone(collector.parse_date("not-a-date"))
+
+    def test_category_rules(self):
+        self.assertEqual(collector.category_for("国产芯片取得突破", "", "综合要闻"), "半导体")
+        self.assertEqual(collector.category_for("中国高校发布研究成果", "", "综合要闻"), "教育与科学研究")
+
+    def test_achievement_status_does_not_overstate_plans(self):
+        self.assertEqual(collector.achievement_status("项目计划明年投产", ""), "未来计划")
+        self.assertEqual(collector.achievement_status("项目正在建设", ""), "进行中项目")
+        self.assertEqual(collector.achievement_status("项目正式投产", ""), "已实现成果")
+
+    def test_rejects_non_https_or_untrusted_article_links(self):
+        source = {
+            "name": "test", "category": "综合要闻",
+            "allowed_hosts": ["www.chinanews.com.cn", "chinanews.com.cn"],
+            "article_path": r"^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+        }
+        base = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>{}</link></item></channel></rss>'
+        for url in [
+            "http://www.chinanews.com.cn/gn/2026/11-29/123.shtml",
+            "https://example.com/gn/2026/11-29/123.shtml",
+            "https://www.chinanews.com.cn/",
+        ]:
+            self.assertEqual(collector.get_items(base.format(url).encode(), source, 10), [])
+
+    def test_accepts_valid_article_link(self):
+        source = {
+            "name": "test", "category": "综合要闻",
+            "allowed_hosts": ["www.chinanews.com.cn", "chinanews.com.cn"],
+            "article_path": r"^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+        }
+        xml = b'<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.chinanews.com.cn/gn/2026/11-29/123.shtml</link></item></channel></rss>'
+        self.assertEqual(len(collector.get_items(xml, source, 10)), 1)
+
+if __name__ == "__main__":
+    unittest.main()
