@@ -47,7 +47,7 @@ class CollectorTests(unittest.TestCase):
         source = {
             "name": "official", "category": "国防科技公开信息",
             "allowed_hosts": ["www.sastind.gov.cn"],
-            "article_path": r"^/n\\d+/n\\d+/c\\d+/content\\.html$",
+            "article_path": r"^/n\\d+/n\\d+/c\\d+/content\.html$",
             "assume_china_related": True,
         }
         xml = '<rss><channel><item><title>国防科工局工作动态</title><description>开展工作交流</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.sastind.gov.cn/n10086200/n10086344/c10767342/content.html</link></item></channel></rss>'.encode("utf-8")
