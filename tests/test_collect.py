@@ -21,6 +21,7 @@ class CollectorTests(unittest.TestCase):
     def test_category_rules(self):
         self.assertEqual(collector.category_for("国产芯片取得突破", "", "综合要闻"), "半导体")
         self.assertEqual(collector.category_for("中国高校发布研究成果", "", "综合要闻"), "教育与科学研究")
+        self.assertEqual(collector.category_for("国家国防科工局发布工作信息", "", "综合要闻"), "国防科技公开信息")
 
     def test_achievement_status_does_not_overstate_plans(self):
         self.assertEqual(collector.achievement_status("项目计划明年投产", ""), "未来计划")
@@ -40,6 +41,17 @@ class CollectorTests(unittest.TestCase):
             "https://www.chinanews.com.cn/",
         ]:
             self.assertEqual(collector.get_items(base.format(url).encode(), source, 10), [])
+
+
+    def test_official_source_can_supply_china_context(self):
+        source = {
+            "name": "official", "category": "国防科技公开信息",
+            "allowed_hosts": ["www.sastind.gov.cn"],
+            "article_path": r"^/n\\d+/n\\d+/c\\d+/content\\.html$",
+            "assume_china_related": True,
+        }
+        xml = '<rss><channel><item><title>国防科工局工作动态</title><description>开展工作交流</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.sastind.gov.cn/n10086200/n10086344/c10767342/content.html</link></item></channel></rss>'.encode("utf-8")
+        self.assertEqual(len(collector.get_items(xml, source, 10)), 1)
 
     def test_accepts_valid_article_link(self):
         source = {
