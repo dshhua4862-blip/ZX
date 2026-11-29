@@ -47,7 +47,7 @@ class CollectorTests(unittest.TestCase):
             "allowed_hosts": ["www.chinanews.com.cn", "chinanews.com.cn"],
             "article_path": r"^/(?:[a-z]+/)?\d{4}/\d{2}-\d{2}/\d+\.shtml$"
         }
-        xml = b'<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.chinanews.com.cn/gn/2026/11-29/123.shtml</link></item></channel></rss>'
+        xml = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.chinanews.com.cn/gn/2026/11-29/123.shtml</link></item></channel></rss>'.encode("utf-8")
         self.assertEqual(len(collector.get_items(xml, source, 10)), 1)
 
 if __name__ == "__main__":
