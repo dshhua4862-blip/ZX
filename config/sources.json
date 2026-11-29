@@ -1,0 +1,96 @@
+{
+  "max_items_per_feed": 30,
+  "max_age_days": 7,
+  "feeds": [
+    {
+      "name": "中新网即时新闻",
+      "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+      "category": "综合要闻",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网中国新闻",
+      "url": "https://www.chinanews.com.cn/rss/china.xml",
+      "category": "国际合作与外交",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网财经新闻",
+      "url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "category": "经济金融与贸易",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网健康新闻",
+      "url": "https://www.chinanews.com.cn/rss/jk.xml",
+      "category": "医疗与生命科学",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网教育新闻",
+      "url": "https://www.chinanews.com.cn/rss/edu.xml",
+      "category": "教育与科学研究",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网国际新闻",
+      "url": "https://www.chinanews.com.cn/rss/world.xml",
+      "category": "国际合作与外交",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网文化新闻",
+      "url": "https://www.chinanews.com.cn/rss/culture.xml",
+      "category": "文化与体育",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网体育新闻",
+      "url": "https://www.chinanews.com.cn/rss/sports.xml",
+      "category": "文化与体育",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    },
+    {
+      "name": "中新网要闻导读",
+      "url": "https://www.chinanews.com.cn/rss/importnews.xml",
+      "category": "综合要闻",
+      "allowed_hosts": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "article_path": "^/(?:[a-z]+/)?\\d{4}/\\d{2}-\\d{2}/\\d+\\.shtml$"
+    }
+  ]
+}
