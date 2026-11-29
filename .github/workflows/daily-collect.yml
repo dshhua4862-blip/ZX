@@ -9,8 +9,9 @@ on:
       - 'config/**'
       - 'tests/**'
   schedule:
-    # 00:00 UTC = 08:00 Asia/Singapore (UTC+8)
-    - cron: "0 0 * * *"
+    # Run at 08:00 Singapore time every day.
+    - cron: "0 8 * * *"
+      timezone: "Asia/Singapore"
   workflow_dispatch:
 
 permissions:
