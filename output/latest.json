@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-29T16:03:11.435649+00:00",
+  "generated_at": "2026-11-30T00:41:09.941398+00:00",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
-  "items_count": 1,
+  "items_count": 7,
   "verification_scope": "RSS discovery only; no claim of full-text fact verification",
   "feeds": [
     {
       "source": "中新网即时新闻",
-      "items_eligible": 16,
-      "new_items": 1,
+      "items_eligible": 6,
+      "new_items": 6,
       "status": "ok"
     },
     {
       "source": "中新网中国新闻",
-      "items_eligible": 22,
-      "new_items": 0,
+      "items_eligible": 11,
+      "new_items": 1,
       "status": "ok"
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "source": "中新网国际新闻",
-      "items_eligible": 10,
+      "items_eligible": 8,
       "new_items": 0,
       "status": "ok"
     },
@@ -95,17 +95,95 @@
   ],
   "items": [
     {
-      "title": "神舟二十三号载人飞船顺利撤离空间站组合体",
-      "url": "https://www.chinanews.com.cn/gn/2026/11-29/10739782.shtml",
-      "summary": "中新网北京11月29日电 (记者 马帅莎)据中国载人航天工程办公室消息，北京时间11月29日23时42分，神舟二十三号载人飞船与空间站组合体成功分离。",
-      "published_at": "2026-11-29T15:52:04+00:00",
+      "title": "全国大部天气晴朗干燥 南方多地将挑战12月最暖纪录",
+      "url": "https://www.chinanews.com.cn/sh/2026/11-30/10739821.shtml",
+      "summary": "中国天气网讯 今天(11月30日)，全国大部晴朗天气居多，空气干燥，而新疆北部等地仍有雨雪。未来一周冷空气实力不强，大江南北气温普遍处于较常年同期偏高的状态，南方暖热突出，12月初贵州、重庆、湖北、安徽、湖南、江西一带不少地方最高气温将突破或挑战历史同期极值。",
+      "published_at": "2026-11-30T00:34:47+00:00",
+      "source_name": "中新网即时新闻",
+      "category": "综合要闻",
+      "achievement_status": "已实现成果",
+      "importance_score": 85,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "4a0c3198d89198dfa5046d43e3c1f33e338416b43ec0f5a32e8cd95406038d9a"
+    },
+    {
+      "title": "《中国户外运动产业发展报告（2025—2026）》发布 超5亿人爱上户外运动",
+      "url": "https://www.chinanews.com.cn/ty/2026/11-30/10739814.shtml",
+      "summary": "《中国户外运动产业发展报告(2025—2026)》发布",
+      "published_at": "2026-11-29T23:44:50+00:00",
+      "source_name": "中新网即时新闻",
+      "category": "综合要闻",
+      "achievement_status": "已实现成果",
+      "importance_score": 75,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "e7b6343a78a8c7f5c9eef18c7253b689af7c98b93397661fb3be287d3f076f98"
+    },
+    {
+      "title": "神二十三飞船返回舱成功着陆 首次中外航天员联合飞行顺利完成",
+      "url": "https://www.chinanews.com.cn/gn/2026/11-30/10739808.shtml",
+      "summary": "中新社北京11月30日电 (记者 马帅莎)据中国载人航天工程办公室消息，北京时间11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。",
+      "published_at": "2026-11-29T23:26:59+00:00",
       "source_name": "中新网即时新闻",
       "category": "航天航空",
       "achievement_status": "已实现成果",
+      "importance_score": 75,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "0db01e348ac577658116723d3c8e94bf8c4157f665075c80d8382042548e2a23"
+    },
+    {
+      "title": "“10元快剪”走红，“小生意”何以越做越大？",
+      "url": "https://www.chinanews.com.cn/sh/2026/11-30/10739810.shtml",
+      "summary": "“每天能剪130多单，农历二月二当天还超过200单。”11月26日，在北京市丰台区某大型超市旁，一家10元快剪店的生意颇为红火，有很多人在排队等待剪发。店员告诉记者，剪发直接扫码即可，10元一位，差不多10分钟就可以剪好。",
+      "published_at": "2026-11-29T23:26:45+00:00",
+      "source_name": "中新网即时新闻",
+      "category": "综合要闻",
+      "achievement_status": "政策/事件",
       "importance_score": 60,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "6e28bfd58f0d6265f4bbe10dfd21ae76d9eedf1b2943385b1adf58f135a49c34"
+      "dedupe_key": "17358919e8f41ac40ee85ddc0328f5ac79d76a5a19bfbf895b39e496e7ad9016"
+    },
+    {
+      "title": "搭乘神舟二十三号载人飞船返回的3名航天员安全顺利出舱",
+      "url": "https://www.chinanews.com.cn/gn/2026/11-30/10739801.shtml",
+      "summary": "中新网北京11月30日电 (记者 马帅莎)据中国载人航天工程办公室消息，北京时间11月30日6时13分，搭乘神舟二十三号载人飞船返回东风着陆场的航天员张志远、黎家盈、穆罕默德·齐尚·阿里安全顺利出舱，健康状态良好。",
+      "published_at": "2026-11-29T22:22:22+00:00",
+      "source_name": "中新网即时新闻",
+      "category": "航天航空",
+      "achievement_status": "政策/事件",
+      "importance_score": 60,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "2d876166bebd95d8292fc9622c9f79113a099169e8b0646c0b7cb577c1ad1d8e"
+    },
+    {
+      "title": "神舟二十三号载人飞船返回舱成功着陆",
+      "url": "https://www.chinanews.com.cn/gn/2026/11-30/10739792.shtml",
+      "summary": "中新网北京11月30日电 (记者 马帅莎)据中国载人航天工程办公室消息，北京时间11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。",
+      "published_at": "2026-11-29T21:52:16+00:00",
+      "source_name": "中新网即时新闻",
+      "category": "航天航空",
+      "achievement_status": "已实现成果",
+      "importance_score": 75,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "bbaaa472280eaf5a2badd91e9c0c0ec6d5b1889469342114b2d80c7f7591aaab"
+    },
+    {
+      "title": "神舟二十三号飞船返回在即 一起回顾“太空出差”成绩单",
+      "url": "https://www.chinanews.com.cn/gn/2026/11-30/10739783.shtml",
+      "summary": "神舟二十三号飞船返回在即，航天员乘组朱杨柱、张志远、黎家盈，自今年5月25日进驻中国空间站以来，在轨驻留已有6个月，6个月来，乘组圆满完成出舱活动，多项空间科学实验、试验有序推进。一起回顾神舟二十三号乘组这半年的“太空出差”成绩单。",
+      "published_at": "2026-11-29T18:57:27+00:00",
+      "source_name": "中新网中国新闻",
+      "category": "航天航空",
+      "achievement_status": "政策/事件",
+      "importance_score": 60,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "13325978e7df6e21daeb51a11d22c7d5f653c325f6e2decde914031bd3243e45"
     }
   ]
 }
