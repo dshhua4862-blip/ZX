@@ -1,8 +1,8 @@
 # 免费RSS采集报告
 
-- 生成时间（UTC）：2026-12-01T10:27:22Z
+- 生成时间（UTC）：2026-12-01T10:29:09Z
 - 新增条目：0
-- 失败来源：3
+- 失败来源：0
 - 事实核验状态：待核验（RSS线索不等于正文事实核验）
 
 ## 来源运行情况
@@ -20,9 +20,9 @@
 - 国家统计局数据解读：ok，新增 0 条
 - 国家国防科工局工作动态：ok，新增 0 条
 - 国家国防科工局政策法规：ok，新增 0 条
-- 人社部新闻动态：failed，新增 0 条；错误：not well-formed (invalid token): line 1, column 676
-- 人社部政策法规：failed，新增 0 条；错误：not well-formed (invalid token): line 1, column 678
-- 人社部政策解读：failed，新增 0 条；错误：not well-formed (invalid token): line 1, column 679
+- 人社部新闻动态：ok，新增 0 条
+- 人社部政策法规：ok，新增 0 条
+- 人社部政策解读：ok，新增 0 条
 
 ## 新增资讯
 
