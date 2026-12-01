@@ -139,6 +139,40 @@ def get_items(xml_bytes, source, max_items):
             break
     return found
 
+def fetch_feed(source, attempts=3):
+    """Fetch an RSS feed with bounded retries for transient network failures."""
+    req = Request(
+        source["url"],
+        headers={
+            "User-Agent": "ChinaResearchDeskFreeRSS/1.0",
+            "Accept": "application/rss+xml, application/xml, text/xml",
+        },
+    )
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            with urlopen(req, timeout=25) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status}")
+                data = response.read(MAX_FEED_BYTES + 1)
+                if len(data) > MAX_FEED_BYTES:
+                    raise RuntimeError(f"RSS feed exceeds {MAX_FEED_BYTES} byte safety limit")
+                return data, attempt
+        except HTTPError as exc:
+            last_error = exc
+            retryable = exc.code in (408, 425, 429, 500, 502, 503, 504)
+            if not retryable or attempt == attempts:
+                raise
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt == attempts:
+                raise
+        delay = min(2 ** attempt, 8)
+        print(f"Retrying RSS source {source['name']} after attempt {attempt}/{attempts}: {last_error}; wait {delay}s", file=sys.stderr)
+        time.sleep(delay)
+    raise last_error
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     SEEN_PATH.parent.mkdir(exist_ok=True)
@@ -152,13 +186,7 @@ def main():
     feed_stats = []
     for source in CONFIG["feeds"]:
         try:
-            req = Request(source["url"], headers={"User-Agent": "ChinaResearchDeskFreeRSS/1.0", "Accept": "application/rss+xml, application/xml, text/xml"})
-            with urlopen(req, timeout=18) as response:
-                if response.status != 200:
-                    raise RuntimeError(f"HTTP {response.status}")
-                data = response.read(MAX_FEED_BYTES + 1)
-                if len(data) > MAX_FEED_BYTES:
-                    raise RuntimeError(f"RSS feed exceeds {MAX_FEED_BYTES} byte safety limit")
+            data, attempts_used = fetch_feed(source)
             items = get_items(data, source, int(CONFIG.get("max_items_per_feed", 30)))
             added = 0
             for item in items:
@@ -169,11 +197,11 @@ def main():
                 item["dedupe_key"] = key
                 collected.append(item)
                 added += 1
-            feed_stats.append({"source": source["name"], "items_eligible": len(items), "new_items": added, "status": "ok"})
+            feed_stats.append({"source": source["name"], "items_eligible": len(items), "new_items": added, "status": "ok", "attempts": attempts_used})
         except (HTTPError, URLError, TimeoutError, ET.ParseError, OSError, RuntimeError, ValueError) as exc:
             message = str(exc)[:240]
             errors.append({"source": source["name"], "error": message})
-            feed_stats.append({"source": source["name"], "status": "failed", "error": message})
+            feed_stats.append({"source": source["name"], "status": "failed", "error": message, "attempts": 3})
     collected.sort(key=lambda x: (x["published_at"], x["importance_score"]), reverse=True)
     # Keep dedupe state bounded to the most recent 120 days.
     seen = {key: date for key, date in seen.items() if date >= (NOW - timedelta(days=120)).isoformat()}
