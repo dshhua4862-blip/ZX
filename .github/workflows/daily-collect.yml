@@ -44,7 +44,7 @@ jobs:
 
       - name: Sync collected items to research website
         env:
-          WEBSITE_INGEST_TOKEN: ${{ secrets.GITHUB_INGEST_TOKEN }}
+          WEBSITE_INGEST_TOKEN: ${{ secrets.DSHHUA_INGEST_TOKEN }}
         run: |
           if [ -z "$WEBSITE_INGEST_TOKEN" ]; then
             echo "::warning::GITHUB_INGEST_TOKEN is not configured; collection remains available in repository output only."
