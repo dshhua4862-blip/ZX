@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-01T10:01:48Z",
+  "generated_at": "2026-12-01T10:07:30Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
-  "items_count": 14,
+  "items_count": 7,
   "verification_scope": "RSS discovery only; no claim of full-text fact verification",
   "feeds": [
     {
       "source": "中新网即时新闻",
-      "items_eligible": 13,
-      "new_items": 13,
+      "items_eligible": 14,
+      "new_items": 1,
       "status": "ok"
     },
     {
@@ -45,7 +45,7 @@
     {
       "source": "中新网文化新闻",
       "items_eligible": 14,
-      "new_items": 1,
+      "new_items": 0,
       "status": "ok"
     },
     {
@@ -62,13 +62,15 @@
     },
     {
       "source": "国家统计局最新发布",
-      "status": "failed",
-      "error": "unclosed CDATA section: line 4325, column 2953"
+      "items_eligible": 4,
+      "new_items": 4,
+      "status": "ok"
     },
     {
       "source": "国家统计局数据解读",
-      "status": "failed",
-      "error": "unclosed CDATA section: line 4455, column 5476"
+      "items_eligible": 2,
+      "new_items": 2,
+      "status": "ok"
     },
     {
       "source": "国家国防科工局工作动态",
@@ -83,198 +85,98 @@
       "status": "ok"
     }
   ],
-  "errors": [
-    {
-      "source": "国家统计局最新发布",
-      "error": "unclosed CDATA section: line 4325, column 2953"
-    },
-    {
-      "source": "国家统计局数据解读",
-      "error": "unclosed CDATA section: line 4455, column 5476"
-    }
-  ],
+  "errors": [],
   "items": [
     {
-      "title": "中方将对49国单方面免签政策延期至2028年底 名单公布",
-      "url": "https://www.chinanews.com.cn/gn/2026/12-01/10740780.shtml",
-      "summary": "关于延长单方面免签政策的通知",
-      "published_at": "2026-12-01T09:49:05Z",
+      "title": "王沪宁会见台企联第七届会员代表大会代表",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-01/10740785.shtml",
+      "summary": "新华社北京12月1日电 中共中央政治局常委、全国政协主席王沪宁1日在京会见全国台湾同胞投资企业联谊会第七届会员代表大会代表并与大家合影留念。",
+      "published_at": "2026-12-01T10:00:06Z",
       "source_name": "中新网即时新闻",
-      "category": "国际合作与外交",
+      "category": "经济金融与贸易",
       "achievement_status": "政策/事件",
       "importance_score": 60,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "1bb024e923933af59c9b30f373bf21ad8707fa29b8e592224276178ea0e06817"
+      "dedupe_key": "a72e9eed60726d1847aa3bfd5215b6e63a34a1a6821389beefd5ce5c4ae5ee0b"
     },
     {
-      "title": "中方决定将对49国单方面免签政策延长至2028年底",
-      "url": "https://www.chinanews.com.cn/gn/2026/12-01/10740766.shtml",
-      "summary": "中新社北京12月1日电 (记者 黄钰钦)针对中国对有关国家的单方面免签政策将于今年年底到期，中国外交部发言人毛宁12月1日在例行记者会上表示，为进一步扩大高水平对外开放，持续便利中外人员往来，中方决定将对法国等49国单方面免签政策延长至2028年12月31日。",
-      "published_at": "2026-12-01T09:45:45Z",
-      "source_name": "中新网即时新闻",
-      "category": "国际合作与外交",
-      "achievement_status": "未来计划",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "8680a81931ba918b09452676a22734d7df6ab4f5ba23b6cef745d7bb9d179a2f"
-    },
-    {
-      "title": "八百年甲路伞，搭上拼多多进村的快递车",
-      "url": "https://www.chinanews.com.cn/cj/2026/12-01/10740765.shtml",
-      "summary": "景德镇的瓷器，甲路的伞。这句流传已久的老话，夸的就是江西省婺源县甲路村的国家级非物质文化遗产——甲路纸伞制作技艺。",
-      "published_at": "2026-12-01T09:42:59Z",
-      "source_name": "中新网即时新闻",
-      "category": "文化与体育",
+      "title": "2026年11月中国采购经理指数运行情况",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html",
+      "summary": "国家统计局服务业调查中心中国物流与采购联合会 一、中国制造业采购经理指数运行情况 11月份，制造业采购经理指数（PMI）为49.4%，比上月上升0.1个百分点，制造业景气水平略有回升。 从企业规模看，大型企业PMI为49.6%，比上月下降0.6个百分点；中、小型企业PMI分别为49.8%和47.8%，比上月上升1.4个和0...",
+      "published_at": "2026-11-30T09:30:01Z",
+      "source_name": "国家统计局最新发布",
+      "category": "制造业",
       "achievement_status": "政策/事件",
-      "importance_score": 60,
+      "importance_score": 65,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "9f6a8b0712199705e8df21a0cb8c4044a7ed171367093d96cbd80eb9dd656564"
+      "dedupe_key": "dcdbb19e4f078aec486a31da7d12a3dbf8f0e1b38ee62ee08fe07d3acae2b739"
     },
     {
-      "title": "从一席绿叶宴吃懂中餐申遗的底气",
-      "url": "https://www.chinanews.com.cn/sh/2026/12-01/10740768.shtml",
-      "summary": "视频：从一席绿叶宴吃懂中餐申遗的底气来源：中国日报网",
-      "published_at": "2026-12-01T09:32:11Z",
-      "source_name": "中新网即时新闻",
-      "category": "综合要闻",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
+      "title": "国家统计局服务业调查中心首席统计师霍丽慧解读2026年11月中国采购经理指数",
+      "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261130_1965954.html",
+      "summary": "11月份制造业采购经理指数有所回升 ——国家统计局服务业调查中心首席统计师霍丽慧解读2026年11月中国采购经理指数 2026年11月30日国家统计局服务业调查中心和中国物流与采购联合会发布了中国采购经理指数。对此，国家统计局服务业调查中心首席统计师霍丽慧进行了解读。 11月份，制造业采购经理指数为49.4%，...",
+      "published_at": "2026-11-30T09:30:00Z",
+      "source_name": "国家统计局数据解读",
+      "category": "制造业",
+      "achievement_status": "已实现成果",
+      "importance_score": 75,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "adc08732f6bb9e3bba1f63a9aaf424f4a831f96efde807b3ba47e55f434569b6"
+      "dedupe_key": "f4f32958415dfde4e3b9f7e376eb58c7c8d2151c58f0c1e38a804cab14a886fe"
     },
     {
-      "title": "直播：U17世界杯中国VS塞尔维亚 陪国少冲击16强！",
-      "url": "https://www.chinanews.com.cn/iframe/2026/12-01/10740762.shtml",
-      "summary": "",
-      "published_at": "2026-12-01T09:28:14Z",
-      "source_name": "中新网即时新闻",
-      "category": "综合要闻",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "49cf8afa9d1b8817514f21ac3a2fed5b181572673010b30decb1ad0c353112cf"
-    },
-    {
-      "title": "中共中央举行纪念朱德同志诞辰140周年座谈会 习近平发表重要讲话",
-      "url": "https://www.chinanews.com.cn/gn/2026/12-01/10740748.shtml",
-      "summary": "中新社北京12月1日电 中共中央1日上午在人民大会堂举行座谈会，纪念朱德同志诞辰140周年。中共中央总书记、国家主席、中央军委主席习近平发表重要讲话强调，要学习朱德同志的崇高思想品德和精神风范，在中国特色社会主义康庄大道上奋勇前进，在以中国式现代化全面推进强国建设、民族复兴伟业中不断登攀，依靠顽强奋斗赢得更大胜利和荣光。",
-      "published_at": "2026-12-01T09:24:02Z",
-      "source_name": "中新网即时新闻",
-      "category": "综合要闻",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "31745afbdb23d76cac6aabeb914004e09a32a7773f04dfcfb796c2d5458fac11"
-    },
-    {
-      "title": "特写：一场特别的声乐比赛，唱出他们的生命“新”声",
-      "url": "https://www.chinanews.com.cn/sh/2026/12-01/10740752.shtml",
-      "summary": "中新网杭州12月1日电(张煜欢)11月30日晚，在浙江杭州，随着演播厅灯光亮起，一群佩戴人工耳蜗的孩子在舞台上唱响一曲《中国心·爱未来》，稚气的声音引来台下阵阵掌声。当晚，第35个国际残疾人日主题活动暨2026年全国残疾人声乐展演活动在杭州举行。",
-      "published_at": "2026-12-01T09:22:52Z",
-      "source_name": "中新网即时新闻",
-      "category": "综合要闻",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "f0bb2af347668a30942301b80d2430e23dca9cfc968f560b3f30d6dd2a123154"
-    },
-    {
-      "title": "一份健康合约，如何管住“一生一世”？",
-      "url": "https://www.chinanews.com.cn/sh/2026/12-01/10740750.shtml",
-      "summary": "中新网宁波12月1日电(张煜欢)今年10月召开的全国卫生与健康大会，首次系统提出建设健康中国“六大能力”，并把健康管理能力排在首位。从“以治病为中心”转向“以人民健康为中心”，医疗机构的角色也被重新定义着。面对慢性病与老龄化交织的现实，如何让健康管理从一次就诊延伸到一生守护？",
-      "published_at": "2026-12-01T09:21:10Z",
-      "source_name": "中新网即时新闻",
+      "title": "《中国妇女发展纲要（2021—2030年）》中期统计监测报告",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965972.html",
+      "summary": "国家统计局 2026年11月 为保障妇女合法权益、促进男女平等和妇女全面发展，我国于2021年颁布实施《中国妇女发展纲要（2021—2030年）》（以下简称《纲要》）。在《纲要》实施中期节点，国家统计局根据《纲要》规定，汇总相关部门数据资料，从妇女健康、教育、经济、决策和管理、社会保障、家庭建设、环境、法律等...",
+      "published_at": "2026-11-30T03:00:01Z",
+      "source_name": "国家统计局最新发布",
       "category": "医疗与生命科学",
+      "achievement_status": "政策/事件",
+      "importance_score": 50,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "fbe23772ec62dd04d7deab650b8e6f60c04b48e7776b0ab24b0368534050d518"
+    },
+    {
+      "title": "《中国儿童发展纲要（2021—2030年）》中期统计监测报告",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965971.html",
+      "summary": "国家统计局 2026年11月 为保障儿童合法权益、促进儿童全面发展，我国于2021年颁布实施《中国儿童发展纲要（2021—2030年）》（以下简称《纲要》）。在《纲要》实施中期节点，国家统计局根据《纲要》规定，汇总相关部门数据资料，从儿童健康、安全、教育、福利、家庭、环境、法律保护等七个领域对《纲要》实施情况...",
+      "published_at": "2026-11-30T03:00:00Z",
+      "source_name": "国家统计局最新发布",
+      "category": "医疗与生命科学",
+      "achievement_status": "政策/事件",
+      "importance_score": 50,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "071d15a117d422ece3d872faad6d300da1a41756684c1dee02603f70910f4f5e"
+    },
+    {
+      "title": "2026年1—10月份全国规模以上工业企业利润增长16.0%",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html",
+      "summary": "1—10月份，全国规模以上工业企业实现利润总额67373.6亿元，同比增长16.0%（按可比口径计算，详见附注二）。 1—10月份，规模以上工业企业中，国有控股企业实现利润总额21080.3亿元，同比增长13.0%；股份制企业实现利润总额52426.6亿元，增长21.4%；外商及港澳台投资企业实现利润总额14678.7亿元，增长0.2%；私...",
+      "published_at": "2026-11-27T09:30:01Z",
+      "source_name": "国家统计局最新发布",
+      "category": "制造业",
       "achievement_status": "已实现成果",
-      "importance_score": 75,
+      "importance_score": 62,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "e3cf28993e2c9ef0ab862b3f5ccccdde912f6196e49246013a4d36cd6b24aae4"
+      "dedupe_key": "a9c663b084053e3a03142b794aa0dcc59f4dca9af255ac03233abe5b623abf6d"
     },
     {
-      "title": "共享非遗之美 共护多元文脉（今日谈）",
-      "url": "https://www.chinanews.com.cn/ll/2026/12-01/10740717.shtml",
-      "summary": "日前，联合国教科文组织第21届非遗大会在厦门开幕，这是大会首次在中国举办。习近平主席致贺信强调，中国愿“与各国携手践行全球文明倡议，保护好、传承好、利用好非物质文化遗产”。",
-      "published_at": "2026-12-01T09:14:28Z",
-      "source_name": "中新网即时新闻",
-      "category": "文化与体育",
-      "achievement_status": "已实现成果",
-      "importance_score": 75,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "d56245a16069e8e6b1f2bc91abd74c1d2ce7df049d8a72b1fa460011906efb8f"
-    },
-    {
-      "title": "北京四中院：过境走私毒品案件呈上升趋势",
-      "url": "https://www.chinanews.com.cn/sh/2026/12-01/10740746.shtml",
-      "summary": "中新社北京12月1日电 (记者 陈杭)2024年1月1日至2026年9月30日，北京市第四中级人民法院审结走私刑事案件共计216件。相关案件呈现涉税走私持续高发、犯罪手段和作案模式更加复杂，毒品走私形式多变、过境走私毒品案件呈上升趋势等特点。",
-      "published_at": "2026-12-01T09:14:02Z",
-      "source_name": "中新网即时新闻",
-      "category": "综合要闻",
+      "title": "国家统计局工业司首席统计师于卫宁解读2026年1—10月份工业企业利润数据",
+      "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html",
+      "summary": "1—10月份规模以上工业企业利润保持较快增长 ——国家统计局工业司首席统计师于卫宁解读2026年1—10月份工业企业利润数据 1—10月份，全国工业生产总体平稳，新动能快速成长，带动规模以上工业企业利润同比增长16.0%，较1—9月份加快0.5个百分点，今年以来继续保持两位数增长。从三大门类看，采矿业利润增长38.8%...",
+      "published_at": "2026-11-27T09:30:00Z",
+      "source_name": "国家统计局数据解读",
+      "category": "制造业",
       "achievement_status": "政策/事件",
-      "importance_score": 60,
+      "importance_score": 62,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "f21acf73bbf2c6b60906c58949237678bf33223144872482c1aa8d0cf5076c8e"
-    },
-    {
-      "title": "2026江西青原山武林大会将上演“武术赛+实景闯关+非遗市集”",
-      "url": "https://www.chinanews.com.cn/sh/2026/12-01/10740745.shtml",
-      "summary": "中新网吉安12月1日电 (记者 刘力鑫)传统武术赛事、武侠实景闯关、国潮夜游、非遗市集……12月1日，记者从2026江西青原山武林大会暨传统武术邀请赛(简称“武林大会”)新闻发布会上获悉，本届大会初步定于12月中下旬在青原山风景名胜区举行，活动融庐陵文脉、山林生态与数字科技于一体，旨在打造一场全国性传统武术文化盛会。",
-      "published_at": "2026-12-01T09:08:37Z",
-      "source_name": "中新网即时新闻",
-      "category": "文化与体育",
-      "achievement_status": "已实现成果",
-      "importance_score": 75,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "61de721a014a80e024c5c48734551ad66a5ee7ade6d53ada4c8718e82f0e6276"
-    },
-    {
-      "title": "黄河“双展”联袂呈现八十载治黄史",
-      "url": "https://www.chinanews.com.cn/cul/2026/12-01/10740732.shtml",
-      "summary": "中新社郑州12月1日电 (记者 阚力)“让黄河成为造福人民的幸福河——中国共产党领导人民治理黄河80年成就展”和“黄河颂·大河有声——黄河流域(片)非遗作品展”(简称黄河“双展”)12月1日在河南郑州黄河博物馆启幕，联袂呈现中国治理黄河80年成就与黄河文化的千年底蕴。",
-      "published_at": "2026-12-01T09:07:47Z",
-      "source_name": "中新网即时新闻",
-      "category": "文化与体育",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "87c00a688eb35002d4c47f7ae0d68b944510687457eedf9691f8aa184eaf38f3"
-    },
-    {
-      "title": "赵丽宏谈新作《亲爱的人们》：文学是人学",
-      "url": "https://www.chinanews.com.cn/cul/2026/12-01/10740729.shtml",
-      "summary": "五十年前，在农村“插队落户”时，不到二十岁的他曾在油灯下坚持写日记。此后，这支拿起的笔再也没放下，从少年到白头老者，他笔耕不辍，写的最多的是散文。《中国新闻》报副刊版近日刊载作家、民进会员赵丽宏所作的文章，讲述其最新出版的散文集《亲爱的人们》背后的故事。",
-      "published_at": "2026-12-01T09:06:21Z",
-      "source_name": "中新网即时新闻",
-      "category": "文化与体育",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "32776755f06a0bb6c7ffaee689981e59c15400b28904bdc7b465b326367ef14d"
-    },
-    {
-      "title": "海外青年为何追中国短剧：从指尖划过到心向往之",
-      "url": "https://www.chinanews.com.cn/cul/2026/12-01/8693947.shtml",
-      "summary": "越南河内，一位大学生翻出手机里收藏的片段：江南小城的水、桥与窄巷，她说正因为这部剧，自己把杭州、苏州、南京写进了旅行清单；泰国苏梅岛，一位年轻人谈起剧中的街边吃食与夜市，想要去体验；马来西亚吉隆坡，一位华裔青年说能直接听懂中文原声，却在听到“山河省”“粮票”这样的词时掏出手机查询…… 近期，笔者在泰国、越南、马来西亚三国开展焦点小组访谈，与当地18至30岁的青年聊中国短剧，类似的场景反复出现。对不少受访青年来说，YouTube和TikTok是他们刷到中国短剧的常用入口，更有不少马来西亚受访青年表示他们常用红果看中国短剧。一部两分钟一集的短剧，正在成为他们认识中国的一条日常通道。",
-      "published_at": "2026-12-01T05:29:56Z",
-      "source_name": "中新网文化新闻",
-      "category": "教育与科学研究",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "db7373f75411b93124f2b08985765b917e6230c32b6271e9798a7bde95329560"
+      "dedupe_key": "45194cdd9fd7331cdbe3a9a1a77b9f2208c9272166e9e1270970860cd465f169"
     }
   ]
 }
