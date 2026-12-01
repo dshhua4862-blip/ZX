@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:25:17Z",
+  "generated_at": "2026-12-01T10:27:22Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
@@ -100,13 +100,13 @@
     {
       "source": "人社部新闻动态",
       "status": "failed",
-      "error": "not well-formed (invalid token): line 1, column 678",
+      "error": "not well-formed (invalid token): line 1, column 676",
       "attempts": 3
     },
     {
       "source": "人社部政策法规",
       "status": "failed",
-      "error": "not well-formed (invalid token): line 1, column 680",
+      "error": "not well-formed (invalid token): line 1, column 678",
       "attempts": 3
     },
     {
@@ -119,11 +119,11 @@
   "errors": [
     {
       "source": "人社部新闻动态",
-      "error": "not well-formed (invalid token): line 1, column 678"
+      "error": "not well-formed (invalid token): line 1, column 676"
     },
     {
       "source": "人社部政策法规",
-      "error": "not well-formed (invalid token): line 1, column 680"
+      "error": "not well-formed (invalid token): line 1, column 678"
     },
     {
       "source": "人社部政策解读",
