@@ -13,7 +13,11 @@ class CollectorTests(unittest.TestCase):
     def test_parse_rss_date(self):
         dt = collector.parse_date("Sun, 29 Nov 2026 08:00:00 +0800")
         self.assertIsNotNone(dt)
-        self.assertEqual(dt.isoformat(), "2026-11-29T00:00:00+00:00")
+        self.assertEqual(collector.iso_utc(dt), "2026-11-29T00:00:00Z")
+
+    def test_iso_utc_uses_z_suffix(self):
+        dt = datetime(2026, 12, 1, 1, 2, 3, tzinfo=timezone.utc)
+        self.assertEqual(collector.iso_utc(dt), "2026-12-01T01:02:03Z")
 
     def test_parse_invalid_date(self):
         self.assertIsNone(collector.parse_date("not-a-date"))
