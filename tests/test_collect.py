@@ -22,6 +22,11 @@ class CollectorTests(unittest.TestCase):
     def test_parse_invalid_date(self):
         self.assertIsNone(collector.parse_date("not-a-date"))
 
+    def test_parse_feed_xml_tolerates_html_entities(self):
+        xml = b'<rss><channel><item><title>Research &amp; Development</title><description>Policy&nbsp;update &amp progress</description></item></channel></rss>'
+        root = collector.parse_feed_xml(xml)
+        self.assertIsNotNone(root)
+
     def test_category_rules(self):
         self.assertEqual(collector.category_for("国产芯片取得突破", "", "综合要闻"), "半导体")
         self.assertEqual(collector.category_for("中国高校发布研究成果", "", "综合要闻"), "教育与科学研究")
