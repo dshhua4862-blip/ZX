@@ -140,7 +140,7 @@
     },
     {
       "name": "人社部新闻动态",
-      "url": "https://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/SYtupianxinwen/rss.xml",
+      "url": "http://www.mohrss.gov.cn/SYrlzyhshbzb/dongtaixinwen/SYtupianxinwen/rss.xml",
       "category": "经济金融与贸易",
       "allowed_hosts": [
         "www.mohrss.gov.cn",
@@ -151,7 +151,7 @@
     },
     {
       "name": "人社部政策法规",
-      "url": "https://www.mohrss.gov.cn/gkml/xxgk/rss.xml",
+      "url": "http://www.mohrss.gov.cn/gkml/xxgk/rss.xml",
       "category": "经济金融与贸易",
       "allowed_hosts": [
         "www.mohrss.gov.cn",
@@ -162,7 +162,7 @@
     },
     {
       "name": "人社部政策解读",
-      "url": "https://www.mohrss.gov.cn/gkml/zcjd/rss.xml",
+      "url": "http://www.mohrss.gov.cn/gkml/zcjd/rss.xml",
       "category": "经济金融与贸易",
       "allowed_hosts": [
         "www.mohrss.gov.cn",
