@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:16:41Z",
+  "generated_at": "2026-12-01T10:17:50Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
@@ -116,20 +116,7 @@
       "attempts": 3
     }
   ],
-  "errors": [
-    {
-      "source": "人力资源和社会保障部新闻动态",
-      "error": "not well-formed (invalid token): line 1, column 679"
-    },
-    {
-      "source": "人力资源和社会保障部政策法规",
-      "error": "not well-formed (invalid token): line 1, column 679"
-    },
-    {
-      "source": "人力资源和社会保障部政策解读",
-      "error": "not well-formed (invalid token): line 1, column 679"
-    }
-  ],
+  "errors": [],
   "items": [
     {
       "title": "中国空间站第十一批科学实验样品返回 中巴合作蓝藻等交付科学家",
