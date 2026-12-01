@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01T10:17:50Z",
+  "generated_at": "2026-12-01T10:25:17Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
-  "items_count": 1,
+  "items_count": 0,
   "verification_scope": "RSS discovery only; no claim of full-text fact verification",
   "feeds": [
     {
       "source": "中新网即时新闻",
-      "items_eligible": 13,
+      "items_eligible": 12,
       "new_items": 0,
       "status": "ok",
       "attempts": 1
@@ -16,7 +16,7 @@
     {
       "source": "中新网中国新闻",
       "items_eligible": 17,
-      "new_items": 1,
+      "new_items": 0,
       "status": "ok",
       "attempts": 1
     },
@@ -98,38 +98,37 @@
       "attempts": 1
     },
     {
-      "source": "人力资源和社会保障部新闻动态",
+      "source": "人社部新闻动态",
       "status": "failed",
-      "error": "not well-formed (invalid token): line 1, column 679",
+      "error": "not well-formed (invalid token): line 1, column 678",
       "attempts": 3
     },
     {
-      "source": "人力资源和社会保障部政策法规",
+      "source": "人社部政策法规",
       "status": "failed",
-      "error": "not well-formed (invalid token): line 1, column 679",
+      "error": "not well-formed (invalid token): line 1, column 680",
       "attempts": 3
     },
     {
-      "source": "人力资源和社会保障部政策解读",
+      "source": "人社部政策解读",
       "status": "failed",
       "error": "not well-formed (invalid token): line 1, column 679",
       "attempts": 3
     }
   ],
-  "errors": [],
-  "items": [
+  "errors": [
     {
-      "title": "中国空间站第十一批科学实验样品返回 中巴合作蓝藻等交付科学家",
-      "url": "https://www.chinanews.com.cn/gn/2026/12-01/10740792.shtml",
-      "summary": "中新网北京12月1日电 (记者 孙自法)中国空间站第十一批空间科学实验样品——涵盖生命科学类、材料类实验样品涉及26项实验项目，包括6种生命实验样品、20种材料实验样品，总重量约50.72公斤，11月30日随神舟二十三号飞船顺利返回地面。",
-      "published_at": "2026-12-01T10:10:03Z",
-      "source_name": "中新网中国新闻",
-      "category": "航天航空",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "7bca0d7d40dbbf284cdbbdf745a153fa6b608ff51313d82c72a2e119a5fa0bce"
+      "source": "人社部新闻动态",
+      "error": "not well-formed (invalid token): line 1, column 678"
+    },
+    {
+      "source": "人社部政策法规",
+      "error": "not well-formed (invalid token): line 1, column 680"
+    },
+    {
+      "source": "人社部政策解读",
+      "error": "not well-formed (invalid token): line 1, column 679"
     }
-  ]
+  ],
+  "items": []
 }
