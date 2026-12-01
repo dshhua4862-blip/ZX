@@ -16,6 +16,10 @@ SEEN_PATH = ROOT / "state/seen.json"
 OUT = ROOT / "output"
 UTC = timezone.utc
 NOW = datetime.now(UTC)
+
+def iso_utc(value: datetime) -> str:
+    """Serialize UTC timestamps in RFC 3339 form accepted by the ingest API."""
+    return value.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 CUTOFF = NOW - timedelta(days=int(CONFIG.get("max_age_days", 7)))
 CHINA_TERMS = re.compile(r"中国|我国|中方|北京|上海|中国队|中企|中资|国内|国家|全国|对华|涉华|华人")
 CATEGORY_RULES = [
@@ -122,7 +126,7 @@ def get_items(xml_bytes, source, max_items):
             "title": title[:300],
             "url": link,
             "summary": summary[:1200],
-            "published_at": published.isoformat(),
+            "published_at": iso_utc(published),
             "source_name": source["name"],
             "category": category_for(title, summary, source["category"]),
             "achievement_status": achievement_status(title, summary),
@@ -172,7 +176,7 @@ def main():
     seen = {key: date for key, date in seen.items() if date >= (NOW - timedelta(days=120)).isoformat()}
     SEEN_PATH.write_text(json.dumps(seen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     payload = {
-        "generated_at": NOW.isoformat(),
+        "generated_at": iso_utc(NOW),
         "timezone": "UTC",
         "local_schedule_timezone": "Asia/Singapore",
         "window_days": int(CONFIG.get("max_age_days", 7)),
@@ -183,7 +187,7 @@ def main():
         "items": collected,
     }
     (OUT / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    lines = ["# 免费RSS采集报告", "", f"- 生成时间（UTC）：{NOW.isoformat()}", f"- 新增条目：{len(collected)}", f"- 失败来源：{len(errors)}", "- 事实核验状态：待核验（RSS线索不等于正文事实核验）", "", "## 来源运行情况", ""]
+    lines = ["# 免费RSS采集报告", "", f"- 生成时间（UTC）：{iso_utc(NOW)}", f"- 新增条目：{len(collected)}", f"- 失败来源：{len(errors)}", "- 事实核验状态：待核验（RSS线索不等于正文事实核验）", "", "## 来源运行情况", ""]
     for row in feed_stats:
         lines.append(f"- {row['source']}：{row['status']}，新增 {row.get('new_items', 0)} 条" + (f"；错误：{row.get('error')}" if row.get("error") else ""))
     lines += ["", "## 新增资讯", ""]
