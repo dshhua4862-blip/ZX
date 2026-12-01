@@ -15,6 +15,7 @@ CONFIG = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
 SEEN_PATH = ROOT / "state/seen.json"
 OUT = ROOT / "output"
 UTC = timezone.utc
+MAX_FEED_BYTES = 10_000_000
 NOW = datetime.now(UTC)
 
 def iso_utc(value: datetime) -> str:
@@ -155,7 +156,9 @@ def main():
             with urlopen(req, timeout=18) as response:
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}")
-                data = response.read(3_000_000)
+                data = response.read(MAX_FEED_BYTES + 1)
+                if len(data) > MAX_FEED_BYTES:
+                    raise RuntimeError(f"RSS feed exceeds {MAX_FEED_BYTES} byte safety limit")
             items = get_items(data, source, int(CONFIG.get("max_items_per_feed", 30)))
             added = 0
             for item in items:
