@@ -1,8 +1,8 @@
 # 免费RSS采集报告
 
-- 生成时间（UTC）：2026-12-01T10:07:30Z
+- 生成时间（UTC）：2026-12-01T10:08:46Z
 - 新增条目：7
-- 失败来源：0
+- 失败来源：2
 - 事实核验状态：待核验（RSS线索不等于正文事实核验）
 
 ## 来源运行情况
@@ -18,8 +18,8 @@
 - 中新网要闻导读：ok，新增 0 条
 - 国家统计局最新发布：ok，新增 4 条
 - 国家统计局数据解读：ok，新增 2 条
-- 国家国防科工局工作动态：ok，新增 0 条
-- 国家国防科工局政策法规：ok，新增 0 条
+- 国家国防科工局工作动态：failed，新增 0 条；错误：<urlopen error [Errno -3] Temporary failure in name resolution>
+- 国家国防科工局政策法规：failed，新增 0 条；错误：<urlopen error [Errno -3] Temporary failure in name resolution>
 
 ## 新增资讯
 

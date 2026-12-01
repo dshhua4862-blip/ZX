@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:07:30Z",
+  "generated_at": "2026-12-01T10:08:46Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
@@ -14,7 +14,7 @@
     },
     {
       "source": "中新网中国新闻",
-      "items_eligible": 18,
+      "items_eligible": 17,
       "new_items": 0,
       "status": "ok"
     },
@@ -74,18 +74,25 @@
     },
     {
       "source": "国家国防科工局工作动态",
-      "items_eligible": 0,
-      "new_items": 0,
-      "status": "ok"
+      "status": "failed",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "source": "国家国防科工局政策法规",
-      "items_eligible": 0,
-      "new_items": 0,
-      "status": "ok"
+      "status": "failed",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
     }
   ],
-  "errors": [],
+  "errors": [
+    {
+      "source": "国家国防科工局工作动态",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "source": "国家国防科工局政策法规",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    }
+  ],
   "items": [
     {
       "title": "王沪宁会见台企联第七届会员代表大会代表",
