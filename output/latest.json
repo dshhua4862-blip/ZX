@@ -1,189 +1,103 @@
 {
-  "generated_at": "2026-12-01T10:08:46Z",
+  "generated_at": "2026-12-01T10:13:20Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
-  "items_count": 7,
+  "items_count": 0,
   "verification_scope": "RSS discovery only; no claim of full-text fact verification",
   "feeds": [
     {
       "source": "中新网即时新闻",
-      "items_eligible": 14,
-      "new_items": 1,
-      "status": "ok"
+      "items_eligible": 13,
+      "new_items": 0,
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网中国新闻",
       "items_eligible": 17,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网财经新闻",
       "items_eligible": 14,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网健康新闻",
       "items_eligible": 0,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网教育新闻",
       "items_eligible": 14,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网国际新闻",
       "items_eligible": 11,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网文化新闻",
       "items_eligible": 14,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网体育新闻",
       "items_eligible": 22,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "中新网要闻导读",
       "items_eligible": 14,
       "new_items": 0,
-      "status": "ok"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "国家统计局最新发布",
       "items_eligible": 4,
-      "new_items": 4,
-      "status": "ok"
+      "new_items": 0,
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "国家统计局数据解读",
       "items_eligible": 2,
-      "new_items": 2,
-      "status": "ok"
+      "new_items": 0,
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "国家国防科工局工作动态",
-      "status": "failed",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "items_eligible": 0,
+      "new_items": 0,
+      "status": "ok",
+      "attempts": 1
     },
     {
       "source": "国家国防科工局政策法规",
-      "status": "failed",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "items_eligible": 0,
+      "new_items": 0,
+      "status": "ok",
+      "attempts": 1
     }
   ],
-  "errors": [
-    {
-      "source": "国家国防科工局工作动态",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
-    },
-    {
-      "source": "国家国防科工局政策法规",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
-    }
-  ],
-  "items": [
-    {
-      "title": "王沪宁会见台企联第七届会员代表大会代表",
-      "url": "https://www.chinanews.com.cn/gn/2026/12-01/10740785.shtml",
-      "summary": "新华社北京12月1日电 中共中央政治局常委、全国政协主席王沪宁1日在京会见全国台湾同胞投资企业联谊会第七届会员代表大会代表并与大家合影留念。",
-      "published_at": "2026-12-01T10:00:06Z",
-      "source_name": "中新网即时新闻",
-      "category": "经济金融与贸易",
-      "achievement_status": "政策/事件",
-      "importance_score": 60,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "a72e9eed60726d1847aa3bfd5215b6e63a34a1a6821389beefd5ce5c4ae5ee0b"
-    },
-    {
-      "title": "2026年11月中国采购经理指数运行情况",
-      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html",
-      "summary": "国家统计局服务业调查中心中国物流与采购联合会 一、中国制造业采购经理指数运行情况 11月份，制造业采购经理指数（PMI）为49.4%，比上月上升0.1个百分点，制造业景气水平略有回升。 从企业规模看，大型企业PMI为49.6%，比上月下降0.6个百分点；中、小型企业PMI分别为49.8%和47.8%，比上月上升1.4个和0...",
-      "published_at": "2026-11-30T09:30:01Z",
-      "source_name": "国家统计局最新发布",
-      "category": "制造业",
-      "achievement_status": "政策/事件",
-      "importance_score": 65,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "dcdbb19e4f078aec486a31da7d12a3dbf8f0e1b38ee62ee08fe07d3acae2b739"
-    },
-    {
-      "title": "国家统计局服务业调查中心首席统计师霍丽慧解读2026年11月中国采购经理指数",
-      "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261130_1965954.html",
-      "summary": "11月份制造业采购经理指数有所回升 ——国家统计局服务业调查中心首席统计师霍丽慧解读2026年11月中国采购经理指数 2026年11月30日国家统计局服务业调查中心和中国物流与采购联合会发布了中国采购经理指数。对此，国家统计局服务业调查中心首席统计师霍丽慧进行了解读。 11月份，制造业采购经理指数为49.4%，...",
-      "published_at": "2026-11-30T09:30:00Z",
-      "source_name": "国家统计局数据解读",
-      "category": "制造业",
-      "achievement_status": "已实现成果",
-      "importance_score": 75,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "f4f32958415dfde4e3b9f7e376eb58c7c8d2151c58f0c1e38a804cab14a886fe"
-    },
-    {
-      "title": "《中国妇女发展纲要（2021—2030年）》中期统计监测报告",
-      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965972.html",
-      "summary": "国家统计局 2026年11月 为保障妇女合法权益、促进男女平等和妇女全面发展，我国于2021年颁布实施《中国妇女发展纲要（2021—2030年）》（以下简称《纲要》）。在《纲要》实施中期节点，国家统计局根据《纲要》规定，汇总相关部门数据资料，从妇女健康、教育、经济、决策和管理、社会保障、家庭建设、环境、法律等...",
-      "published_at": "2026-11-30T03:00:01Z",
-      "source_name": "国家统计局最新发布",
-      "category": "医疗与生命科学",
-      "achievement_status": "政策/事件",
-      "importance_score": 50,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "fbe23772ec62dd04d7deab650b8e6f60c04b48e7776b0ab24b0368534050d518"
-    },
-    {
-      "title": "《中国儿童发展纲要（2021—2030年）》中期统计监测报告",
-      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965971.html",
-      "summary": "国家统计局 2026年11月 为保障儿童合法权益、促进儿童全面发展，我国于2021年颁布实施《中国儿童发展纲要（2021—2030年）》（以下简称《纲要》）。在《纲要》实施中期节点，国家统计局根据《纲要》规定，汇总相关部门数据资料，从儿童健康、安全、教育、福利、家庭、环境、法律保护等七个领域对《纲要》实施情况...",
-      "published_at": "2026-11-30T03:00:00Z",
-      "source_name": "国家统计局最新发布",
-      "category": "医疗与生命科学",
-      "achievement_status": "政策/事件",
-      "importance_score": 50,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "071d15a117d422ece3d872faad6d300da1a41756684c1dee02603f70910f4f5e"
-    },
-    {
-      "title": "2026年1—10月份全国规模以上工业企业利润增长16.0%",
-      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html",
-      "summary": "1—10月份，全国规模以上工业企业实现利润总额67373.6亿元，同比增长16.0%（按可比口径计算，详见附注二）。 1—10月份，规模以上工业企业中，国有控股企业实现利润总额21080.3亿元，同比增长13.0%；股份制企业实现利润总额52426.6亿元，增长21.4%；外商及港澳台投资企业实现利润总额14678.7亿元，增长0.2%；私...",
-      "published_at": "2026-11-27T09:30:01Z",
-      "source_name": "国家统计局最新发布",
-      "category": "制造业",
-      "achievement_status": "已实现成果",
-      "importance_score": 62,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "a9c663b084053e3a03142b794aa0dcc59f4dca9af255ac03233abe5b623abf6d"
-    },
-    {
-      "title": "国家统计局工业司首席统计师于卫宁解读2026年1—10月份工业企业利润数据",
-      "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html",
-      "summary": "1—10月份规模以上工业企业利润保持较快增长 ——国家统计局工业司首席统计师于卫宁解读2026年1—10月份工业企业利润数据 1—10月份，全国工业生产总体平稳，新动能快速成长，带动规模以上工业企业利润同比增长16.0%，较1—9月份加快0.5个百分点，今年以来继续保持两位数增长。从三大门类看，采矿业利润增长38.8%...",
-      "published_at": "2026-11-27T09:30:00Z",
-      "source_name": "国家统计局数据解读",
-      "category": "制造业",
-      "achievement_status": "政策/事件",
-      "importance_score": 62,
-      "verification_status": "待核验",
-      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
-      "dedupe_key": "45194cdd9fd7331cdbe3a9a1a77b9f2208c9272166e9e1270970860cd465f169"
-    }
-  ]
+  "errors": [],
+  "items": []
 }
