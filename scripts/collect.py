@@ -99,8 +99,34 @@ def importance(title, summary, published):
         score += 10
     return min(score, 85)
 
+def parse_feed_xml(xml_bytes):
+    """Parse RSS/XML while tolerating common invalid HTML entities and XML control bytes."""
+    try:
+        return ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        text = None
+        for encoding in ("utf-8-sig", "gb18030"):
+            try:
+                text = xml_bytes.decode(encoding)
+                break
+            except UnicodeDecodeError:
+                continue
+        if text is None:
+            text = xml_bytes.decode("utf-8", errors="replace")
+        text = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F]", "", text)
+        allowed_entities = {"amp", "lt", "gt", "apos", "quot"}
+        text = re.sub(
+            r"&([A-Za-z][A-Za-z0-9]+);",
+            lambda match: match.group(0) if match.group(1) in allowed_entities else html.unescape(match.group(0)),
+            text,
+        )
+        text = re.sub(r"&(?!#(?:[0-9]+|x[0-9A-Fa-f]+);|amp;|lt;|gt;|apos;|quot;)", "&amp;", text)
+        text = re.sub(r'(<\?xml[^>]*encoding=["\x27])[^"\x27]+(["\x27])', r"\1UTF-8\2", text, count=1, flags=re.I)
+        return ET.fromstring(text)
+
+
 def get_items(xml_bytes, source, max_items):
-    root = ET.fromstring(xml_bytes)
+    root = parse_feed_xml(xml_bytes)
     found = []
     for item in root.iter():
         local = item.tag.rsplit("}", 1)[-1].lower()
