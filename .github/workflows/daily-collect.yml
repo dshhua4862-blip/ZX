@@ -42,6 +42,30 @@ jobs:
       - name: Collect public RSS feeds
         run: python scripts/collect.py
 
+      - name: Sync collected items to research website
+        env:
+          WEBSITE_INGEST_TOKEN: ${{ secrets.GITHUB_INGEST_TOKEN }}
+        run: |
+          if [ -z "$WEBSITE_INGEST_TOKEN" ]; then
+            echo "::warning::GITHUB_INGEST_TOKEN is not configured; collection remains available in repository output only."
+            exit 0
+          fi
+          python - <<'PY'
+          import json, os, urllib.request
+          with open("output/latest.json", encoding="utf-8") as f:
+              payload = json.load(f)
+          data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+          req = urllib.request.Request(
+              "https://zx.floot.app/_api/github_ingest",
+              data=data,
+              headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["WEBSITE_INGEST_TOKEN"]},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=45) as response:
+              result = json.loads(response.read().decode("utf-8"))
+              print("Website sync:", json.dumps(result, ensure_ascii=False))
+          PY
+
       - name: Commit collection output and dedupe state
         run: |
           git config user.name "github-actions[bot]"
