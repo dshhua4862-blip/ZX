@@ -11,7 +11,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collector.norm_title("中国：AI，发展！"), collector.norm_title("中国 AI 发展"))
 
     def test_parse_rss_date(self):
-        dt = collector.parse_date("Mon, 07 Dec 2026 01:03:06 GMT")
+        dt = collector.parse_date("Sun, 29 Nov 2026 08:00:00 +0800")
         self.assertIsNotNone(dt)
         self.assertEqual(collector.iso_utc(dt), "2026-11-29T00:00:00Z")
 
