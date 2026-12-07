@@ -11,7 +11,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collector.norm_title("中国：AI，发展！"), collector.norm_title("中国 AI 发展"))
 
     def test_parse_rss_date(self):
-        dt = collector.parse_date("Sun, 29 Nov 2026 08:00:00 +0800")
+        dt = collector.parse_date("Mon, 07 Dec 2026 01:03:06 GMT")
         self.assertIsNotNone(dt)
         self.assertEqual(collector.iso_utc(dt), "2026-11-29T00:00:00Z")
 
@@ -68,7 +68,7 @@ class CollectorTests(unittest.TestCase):
             "allowed_hosts": ["www.chinanews.com.cn", "chinanews.com.cn"],
             "article_path": r"^/(?:[a-z]+/)?\d{4}/\d{2}-\d{2}/\d+\.shtml$"
         }
-        base = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>{}</link></item></channel></rss>'
+        base = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Mon, 07 Dec 2026 01:03:06 GMT</pubDate><link>{}</link></item></channel></rss>'
         for url in [
             "http://www.chinanews.com.cn/gn/2026/11-29/123.shtml",
             "https://example.com/gn/2026/11-29/123.shtml",
@@ -84,7 +84,7 @@ class CollectorTests(unittest.TestCase):
             "article_path": r"^/n\d+/n\d+/c\d+/content\.html$",
             "assume_china_related": True,
         }
-        xml = '<rss><channel><item><title>国防科工局工作动态</title><description>开展工作交流</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.sastind.gov.cn/n10086200/n10086344/c10767342/content.html</link></item></channel></rss>'.encode("utf-8")
+        xml = '<rss><channel><item><title>国防科工局工作动态</title><description>开展工作交流</description><pubDate>Mon, 07 Dec 2026 01:03:06 GMT</pubDate><link>https://www.sastind.gov.cn/n10086200/n10086344/c10767342/content.html</link></item></channel></rss>'.encode("utf-8")
         self.assertEqual(len(collector.get_items(xml, source, 10)), 1)
 
     def test_accepts_valid_article_link(self):
@@ -93,7 +93,7 @@ class CollectorTests(unittest.TestCase):
             "allowed_hosts": ["www.chinanews.com.cn", "chinanews.com.cn"],
             "article_path": r"^/(?:[a-z]+/)?\d{4}/\d{2}-\d{2}/\d+\.shtml$"
         }
-        xml = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate><link>https://www.chinanews.com.cn/gn/2026/11-29/123.shtml</link></item></channel></rss>'.encode("utf-8")
+        xml = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Mon, 07 Dec 2026 01:03:06 GMT</pubDate><link>https://www.chinanews.com.cn/gn/2026/11-29/123.shtml</link></item></channel></rss>'.encode("utf-8")
         self.assertEqual(len(collector.get_items(xml, source, 10)), 1)
 
 if __name__ == "__main__":
