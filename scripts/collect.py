@@ -89,15 +89,61 @@ def achievement_status(title, summary):
         return "已实现成果"
     return "政策/事件"
 
-def importance(title, summary, published):
-    hours = max(0.0, (NOW - published).total_seconds() / 3600)
-    score = 25 + (35 if hours <= 24 else 25 if hours <= 72 else 12 if hours <= 168 else 0)
+def importance(title, summary, published, source_url=""):
+    """Rank discoveries by significance first, freshness second (0-100)."""
     content = title + " " + summary
-    if re.search(r"首次|首个|突破|建成|投产|发布|签署|出台|增长|下降|亿元|万亿元|量产|发射|临床", content):
-        score += 15
-    if re.search(r"国务院|国家|全国|重大|战略|核心技术|关键技术", title):
-        score += 10
-    return min(score, 85)
+    hours = max(0.0, (NOW - published).total_seconds() / 3600)
+
+    strategy = 0
+    if re.search(r"国务院|中共中央|中央政治局|中央一号文件|国家战略|国家重大科技专项|国家级重大", content):
+        strategy = 20
+    elif re.search(r"国家发展改革委|国家部委|国家政策|全国性|重大政策|重要部署", content):
+        strategy = 14
+    elif re.search(r"国家|全国|部委|政策|规划|条例|办法", title):
+        strategy = 7
+
+    innovation = 0
+    if re.search(r"填补.{0,8}空白|打破.{0,8}垄断|世界首个|全球首个|国际首创|重大突破|核心技术突破|首次实现|首台套|首艘|首架|首颗", content):
+        innovation = 25
+    elif re.search(r"技术突破|研制成功|验证成功|成功发射|成功下线|量产|临床试验|获批上市|自主研发|关键技术", content):
+        innovation = 18
+    elif re.search(r"突破|建成|投产|发布|上线|开通|获批|研发|实验|试验", content):
+        innovation = 10
+
+    impact = 0
+    if re.search(r"万亿元|百亿元|重大项目|重大工程|大规模量产|规模化应用|重大订单|战略合作", content):
+        impact = 20
+    elif re.search(r"亿元|订单|签约|投资|产能|投产|开工|建成|出口|产业化|应用落地", content):
+        impact = 14
+    elif re.search(r"企业|产业|市场|产品|项目", title):
+        impact = 6
+
+    global_impact = 0
+    if re.search(r"全球|世界|国际标准|国际组织|多国|国际合作|出口|海外市场|全球市场", content):
+        global_impact = 15
+    elif re.search(r"国际|国外|跨境|对外合作", content):
+        global_impact = 8
+
+    host = urlparse(source_url).hostname or ""
+    if host.endswith(".gov.cn") or host == "gov.cn":
+        reliability = 10
+    elif host in {"www.xinhuanet.com", "xinhuanet.com", "www.news.cn", "news.cn", "www.chinanews.com.cn", "chinanews.com.cn"}:
+        reliability = 8
+    else:
+        reliability = 5
+
+    freshness = 10 if hours <= 24 else 7 if hours <= 72 else 4 if hours <= 168 else 0
+    return min(100, strategy + innovation + impact + global_impact + reliability + freshness)
+
+
+def priority_level(score):
+    if score >= 80:
+        return "S级重大"
+    if score >= 65:
+        return "A级重要"
+    if score >= 50:
+        return "B级关注"
+    return "C级一般"
 
 def parse_feed_xml(xml_bytes):
     """Parse RSS/XML while tolerating common invalid HTML entities and XML control bytes."""
@@ -157,7 +203,7 @@ def get_items(xml_bytes, source, max_items):
             "source_name": source["name"],
             "category": category_for(title, summary, source["category"]),
             "achievement_status": achievement_status(title, summary),
-            "importance_score": importance(title, summary, published),
+            "importance_score": importance(title, summary, published, link),
             "verification_status": "待核验",
             "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
         })
@@ -228,7 +274,7 @@ def main():
             message = str(exc)[:240]
             errors.append({"source": source["name"], "error": message})
             feed_stats.append({"source": source["name"], "status": "failed", "error": message, "attempts": 3})
-    collected.sort(key=lambda x: (x["published_at"], x["importance_score"]), reverse=True)
+    collected.sort(key=lambda x: (x["importance_score"], x["published_at"]), reverse=True)
     # Keep dedupe state bounded to the most recent 120 days.
     seen = {key: date for key, date in seen.items() if date >= (NOW - timedelta(days=120)).isoformat()}
     SEEN_PATH.write_text(json.dumps(seen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -249,7 +295,7 @@ def main():
         lines.append(f"- {row['source']}：{row['status']}，新增 {row.get('new_items', 0)} 条" + (f"；错误：{row.get('error')}" if row.get("error") else ""))
     lines += ["", "## 新增资讯", ""]
     for item in collected:
-        lines += [f"### {item['title']}", f"- 日期：{item['published_at']}", f"- 分类：{item['category']}", f"- 来源：{item['source_name']}", f"- 初评分：{item['importance_score']}", f"- 状态：{item['achievement_status']}；{item['verification_status']}", f"- 原文：{item['url']}", f"- 摘要：{item['summary'] or 'RSS未提供摘要'}", ""]
+        lines += [f"### {item['title']}", f"- 日期：{item['published_at']}", f"- 分类：{item['category']}", f"- 来源：{item['source_name']}", f"- 优先级：{priority_level(item['importance_score'])}（{item['importance_score']}/100）", f"- 状态：{item['achievement_status']}；{item['verification_status']}", f"- 原文：{item['url']}", f"- 摘要：{item['summary'] or 'RSS未提供摘要'}", ""]
     (OUT / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"feeds": len(feed_stats), "new_items": len(collected), "failed_feeds": len(errors)}, ensure_ascii=False))
     # A partial source outage should be visible, but should not discard valid results.
