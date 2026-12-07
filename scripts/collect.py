@@ -275,6 +275,8 @@ def main():
             errors.append({"source": source["name"], "error": message})
             feed_stats.append({"source": source["name"], "status": "failed", "error": message, "attempts": 3})
     collected.sort(key=lambda x: (x["importance_score"], x["published_at"]), reverse=True)
+    # The website ingest endpoint accepts at most 100 items per batch.
+    collected = collected[:100]
     # Keep dedupe state bounded to the most recent 120 days.
     seen = {key: date for key, date in seen.items() if date >= (NOW - timedelta(days=120)).isoformat()}
     SEEN_PATH.write_text(json.dumps(seen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
