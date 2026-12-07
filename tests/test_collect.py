@@ -27,6 +27,31 @@ class CollectorTests(unittest.TestCase):
         root = collector.parse_feed_xml(xml)
         self.assertIsNotNone(root)
 
+
+    def test_importance_weights_significance_above_recency(self):
+        recent = collector.NOW - timedelta(hours=2)
+        older = collector.NOW - timedelta(hours=48)
+        major = collector.importance(
+            "国家重大科技专项实现核心技术突破，全球首个成果落地",
+            "重大工程规模化应用，签署百亿元订单",
+            older,
+            "https://www.gov.cn/example.html",
+        )
+        routine = collector.importance(
+            "某企业召开日常工作会议",
+            "介绍近期工作安排",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        self.assertGreater(major, routine)
+        self.assertGreaterEqual(major, 80)
+
+    def test_priority_levels(self):
+        self.assertEqual(collector.priority_level(85), "S级重大")
+        self.assertEqual(collector.priority_level(70), "A级重要")
+        self.assertEqual(collector.priority_level(55), "B级关注")
+        self.assertEqual(collector.priority_level(30), "C级一般")
+
     def test_category_rules(self):
         self.assertEqual(collector.category_for("国产芯片取得突破", "", "综合要闻"), "半导体")
         self.assertEqual(collector.category_for("中国高校发布研究成果", "", "综合要闻"), "教育与科学研究")
