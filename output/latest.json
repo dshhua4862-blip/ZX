@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:21:01Z",
+  "generated_at": "2026-12-12T10:22:17Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
@@ -207,7 +207,7 @@
       "source_name": "中新网即时新闻",
       "category": "综合要闻",
       "achievement_status": "政策/事件",
-      "importance_score": 21,
+      "importance_score": 22,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "f796474aedf2c3d3484166acbdd4c709b6c1c5ecb6d1772b1598a4c3d3ecac68"
@@ -233,7 +233,7 @@
       "source_name": "中新网即时新闻",
       "category": "教育与科学研究",
       "achievement_status": "政策/事件",
-      "importance_score": 36,
+      "importance_score": 37,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "fe87ff23e3819618c9da060afcd9bcf53059d9f9267f0635a69ddb7765528c71"
@@ -246,7 +246,7 @@
       "source_name": "中新网即时新闻",
       "category": "科技与人工智能",
       "achievement_status": "政策/事件",
-      "importance_score": 31,
+      "importance_score": 32,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "f4319cf4fc4cdf1bdaa3de9d0fd1eea4296d92af52ede1ba5a0f6c5252db7a6f"
@@ -272,7 +272,7 @@
       "source_name": "中新网即时新闻",
       "category": "文化与体育",
       "achievement_status": "已实现成果",
-      "importance_score": 21,
+      "importance_score": 22,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "855fc14c5565ab9bdf917ec4ae617ccf00cb62144a8c13280d69fe0f48d993d5"
@@ -402,7 +402,7 @@
       "source_name": "中新网即时新闻",
       "category": "综合要闻",
       "achievement_status": "政策/事件",
-      "importance_score": 26,
+      "importance_score": 27,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "c5736dd4af1068434db3e8136178093d6415f51ae2cb258bbf2c18a56dcc68a2"
@@ -480,7 +480,7 @@
       "source_name": "中新网财经新闻",
       "category": "经济金融与贸易",
       "achievement_status": "政策/事件",
-      "importance_score": 21,
+      "importance_score": 22,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "b02b2a41d88512391a3c0e1f02b9629536851cdecd91ad1569e68e485ddcc270"
@@ -519,7 +519,7 @@
       "source_name": "中新网财经新闻",
       "category": "经济金融与贸易",
       "achievement_status": "政策/事件",
-      "importance_score": 21,
+      "importance_score": 27,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "821b83a6a17731bea0efd4e88598a313d96e5469e890fcf607f4ef51bcb8ccf4"
@@ -532,7 +532,7 @@
       "source_name": "中新网财经新闻",
       "category": "航天航空",
       "achievement_status": "已实现成果",
-      "importance_score": 53,
+      "importance_score": 54,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "1feb88fdb52d33f7b4435baa08a9a173e4c79fc5c6ff0b23e4fc9fd5a96c92e5"
@@ -571,7 +571,7 @@
       "source_name": "中新网财经新闻",
       "category": "新能源与环境",
       "achievement_status": "政策/事件",
-      "importance_score": 24,
+      "importance_score": 21,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "b0fb52214f254e1ed8b6f2de62962602c2c455ff4bf403eeab61e0a3c4ee7e06"
@@ -595,6 +595,19 @@
       "summary": "中新网北京12月12日电 (张素 童小桐)交能融合AI智能系统近日发布，此举旨在助力规模化、全链条零碳货运走廊建设。",
       "published_at": "2026-12-12T06:52:33Z",
       "source_name": "中新网财经新闻",
+      "category": "经济金融与贸易",
+      "achievement_status": "已实现成果",
+      "importance_score": 31,
+      "verification_status": "待核验",
+      "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
+      "dedupe_key": "3d960152d4b8acd201325e91d246187895003f8f22bacc9cbb58954d127bb714"
+    },
+    {
+      "title": "中国对世界经济的贡献正在跃升",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-12/10747417.shtml",
+      "summary": "衡量一国对世界经济的分量，增长贡献率是重要标尺。",
+      "published_at": "2026-12-12T06:46:32Z",
+      "source_name": "中新网中国新闻",
       "category": "经济金融与贸易",
       "achievement_status": "已实现成果",
       "importance_score": 31,
@@ -805,7 +818,7 @@
       "source_name": "中新网国际新闻",
       "category": "经济金融与贸易",
       "achievement_status": "政策/事件",
-      "importance_score": 31,
+      "importance_score": 32,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "88aa7ea2f8c2d89fc83857d244d54fb9f4133acd45d5c68b8bb6bf63ae6e3149"
@@ -974,7 +987,7 @@
       "source_name": "中新网中国新闻",
       "category": "综合要闻",
       "achievement_status": "已实现成果",
-      "importance_score": 38,
+      "importance_score": 39,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "6b150b8654ea88c09a966af89cb9daf1d0da4f4018c30e60086052f12df88213"
@@ -1013,7 +1026,7 @@
       "source_name": "中新网教育新闻",
       "category": "教育与科学研究",
       "achievement_status": "政策/事件",
-      "importance_score": 21,
+      "importance_score": 22,
       "verification_status": "待核验",
       "evidence_note": "来自RSS标题/摘要；尚未人工核对正文或进行多来源事实交叉验证。",
       "dedupe_key": "f3a9b0e4281a9d88789b65a53587fb2ca155ecac44d27970d61149c714bc171b"
