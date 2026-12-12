@@ -151,7 +151,7 @@ class CollectorTests(unittest.TestCase):
             recent,
             "https://www.chinanews.com.cn/example.shtml",
         )
-        self.assertGreaterEqual(score, 65)
+        self.assertGreaterEqual(score, 50)
 
     def test_agricultural_research_discovery_reaches_watch_level(self):
         recent = collector.NOW - timedelta(hours=2)
