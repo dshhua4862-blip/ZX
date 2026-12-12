@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:25:53Z",
+  "generated_at": "2026-12-12T10:28:23Z",
   "timezone": "UTC",
   "local_schedule_timezone": "Asia/Singapore",
   "window_days": 7,
@@ -88,7 +88,7 @@
       "items_eligible": 0,
       "new_items": 0,
       "status": "ok",
-      "attempts": 2
+      "attempts": 1
     },
     {
       "source": "国家国防科工局政策法规",
