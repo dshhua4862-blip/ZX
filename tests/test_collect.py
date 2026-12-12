@@ -96,5 +96,52 @@ class CollectorTests(unittest.TestCase):
         xml = '<rss><channel><item><title>中国科技新闻</title><description>中国科技</description><pubDate>Mon, 07 Dec 2026 01:03:06 GMT</pubDate><link>https://www.chinanews.com.cn/gn/2026/11-29/123.shtml</link></item></channel></rss>'.encode("utf-8")
         self.assertEqual(len(collector.get_items(xml, source, 10)), 1)
 
+    def test_official_policy_deployment_reaches_watch_level_without_becoming_critical(self):
+        recent = collector.NOW - timedelta(hours=3)
+        score = collector.importance(
+            "国家发改委部署明年重点任务 要求激活民间投资",
+            "国家发展改革委召开全国发展和改革工作会议，研究部署年度重点任务。",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        self.assertGreaterEqual(score, 50)
+        self.assertLess(score, 80)
+
+    def test_strategic_aerospace_progress_is_not_underrated(self):
+        recent = collector.NOW - timedelta(hours=5)
+        score = collector.importance(
+            "中国立体测绘卫星星座迎新成员 太空3D相机能力升级",
+            "卫星星座新增成员，相关测绘能力得到升级。",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        self.assertGreaterEqual(score, 50)
+
+    def test_future_policy_plan_scores_below_completed_policy_release(self):
+        recent = collector.NOW - timedelta(hours=4)
+        planned = collector.importance(
+            "国家发改委计划出台新政策",
+            "有关政策预计明年推出。",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        completed = collector.importance(
+            "国家发改委发布重大政策",
+            "相关政策正式发布并实施。",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        self.assertGreater(completed, planned)
+
+    def test_routine_official_meeting_does_not_receive_critical_score(self):
+        recent = collector.NOW - timedelta(hours=2)
+        score = collector.importance(
+            "某国家部门召开日常工作会议",
+            "介绍近期工作安排并进行常规交流。",
+            recent,
+            "https://www.gov.cn/example.html",
+        )
+        self.assertLess(score, 65)
+
 if __name__ == "__main__":
     unittest.main()
