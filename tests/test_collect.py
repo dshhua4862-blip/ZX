@@ -143,5 +143,25 @@ class CollectorTests(unittest.TestCase):
         )
         self.assertLess(score, 65)
 
+    def test_major_railway_project_is_at_least_watch_level(self):
+        recent = collector.NOW - timedelta(hours=2)
+        score = collector.importance(
+            "广珠（澳）高铁鹤洲至横琴段正式开工",
+            "重大交通基础设施项目正式开工建设。",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        self.assertGreaterEqual(score, 65)
+
+    def test_agricultural_research_discovery_reaches_watch_level(self):
+        recent = collector.NOW - timedelta(hours=2)
+        score = collector.importance(
+            "中国科研团队发现油菜多性状协同改良新路径",
+            "科研团队发现作物育种方面的新路径。",
+            recent,
+            "https://www.chinanews.com.cn/example.shtml",
+        )
+        self.assertGreaterEqual(score, 50)
+
 if __name__ == "__main__":
     unittest.main()
