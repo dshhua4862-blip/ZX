@@ -98,11 +98,11 @@ def importance(title, summary, published, source_url=""):
     completed = bool(re.search(r"成功|实现|建成|投产|正式开通|正式上线|发布|突破|首个|首次|完成|验收|打通|发射成功|首飞", content))
 
     strategy = 0
-    if re.search(r"国务院|中共中央|中央政治局|中央一号文件|国家战略|国家重大科技专项|国家级重大", content):
+    if re.search(r"国务院|中共中央|中央政治局|中央经济工作会议|中央一号文件|国家战略|国家重大科技专项|国家级重大", content):
         strategy = 20
     elif re.search(r"国家发展改革委|国家发改委|中国人民银行|人民银行|工业和信息化部|工信部|财政部|商务部|科技部|国家卫健委|国家金融监督管理总局|中国证监会|国家部委|重大政策|重要部署|全国性", content):
         strategy = 18
-    elif re.search(r"卫星星座|空间站|深空探测|载人航天", content):
+    elif re.search(r"卫星星座|空间站|深空探测|载人航天|国家重大交通工程|高铁|铁路枢纽", content):
         strategy = 12
     elif re.search(r"国家|全国|部委|政策|规划|条例|办法", title):
         strategy = 8
@@ -110,9 +110,9 @@ def importance(title, summary, published, source_url=""):
     innovation = 0
     if re.search(r"填补.{0,8}空白|打破.{0,8}垄断|世界首个|全球首个|国际首创|重大突破|核心技术突破|首次实现|首台套|首艘|首架|首颗", content):
         innovation = 25
-    elif re.search(r"技术突破|研制成功|验证成功|成功发射|成功下线|量产|临床试验|获批上市|自主研发|关键技术|卫星星座|空间站|深空探测|载人航天", content):
+    elif re.search(r"技术突破|研制成功|验证成功|成功发射|成功下线|量产|临床试验|获批上市|自主研发|关键技术|卫星星座|空间站|深空探测|载人航天|科研团队发现|研究团队发现|科研成果|研究成果|新材料|新药研发", content):
         innovation = 18
-    elif re.search(r"突破|建成|投产|发布|上线|开通|获批|研发|实验|试验|新成员|能力升级", content):
+    elif re.search(r"突破|建成|投产|发布|上线|开通|获批|研发|实验|试验|新成员|能力升级|开工|发现|首航|交付|竣工|投运|并网", content):
         innovation = 10
 
     impact = 0
@@ -120,7 +120,7 @@ def importance(title, summary, published, source_url=""):
         impact = 20
     elif re.search(r"亿元|订单|签约|投资|产能|投产|开工|建成|出口|产业化|应用落地|跨境支付|互联互通", content):
         impact = 14
-    elif re.search(r"企业|产业|市场|产品|项目|重点任务", title + " " + summary):
+    elif re.search(r"科研成果|研究成果|新路径|重点任务|企业|产业|市场|产品|项目", title + " " + summary):
         impact = 8
 
     global_impact = 0
@@ -140,7 +140,7 @@ def importance(title, summary, published, source_url=""):
     # Reward concrete institutional action, but do not treat future plans as completed results.
     action = 0
     formal_actor = bool(re.search(r"国务院|国家发展改革委|国家发改委|中国人民银行|人民银行|工信部|工业和信息化部|财政部|商务部|科技部|国家航天局|中国科学院|中国工程院|国家卫健委|证监会|国家金融监督管理总局|国家级科研机构", content))
-    action_verb = bool(re.search(r"发布|印发|部署|出台|获批|启动|建成|投产|上线|开通|首飞|发射|突破|签约|完成|验收|打通|实现|升级|迎新成员", content))
+    action_verb = bool(re.search(r"发布|印发|部署|出台|获批|启动|建成|投产|上线|开通|首飞|发射|突破|签约|完成|验收|打通|实现|升级|迎新成员|开工|发现|首航|交付|竣工|投运|并网", content))
     if formal_actor and action_verb:
         action = 10 if completed and not planned else 4 if planned else 7
     elif action_verb:
@@ -151,9 +151,10 @@ def importance(title, summary, published, source_url=""):
     domain_bonus = 0
     if re.search(r"芯片|半导体|人工智能|大模型|量子|卫星|火箭|航空发动机|无人机|核聚变|基因|新药|高端装备|工业母机|储能|光伏|风电", content) and (action_verb or underway):
         domain_bonus = 5
+    infrastructure_bonus = 8 if re.search(r"高铁|铁路|隧道|桥梁|水利枢纽|电网|港口|机场|交通枢纽", content) and action_verb else 0
 
     freshness = 10 if hours <= 24 else 7 if hours <= 72 else 4 if hours <= 168 else 0
-    return min(100, strategy + innovation + impact + global_impact + reliability + freshness + action + domain_bonus)
+    return min(100, strategy + innovation + impact + global_impact + reliability + freshness + action + domain_bonus + infrastructure_bonus)
 
 def priority_level(score):
     if score >= 80:
