@@ -121,7 +121,7 @@ def importance(title, summary, published, source_url=""):
     elif re.search(r"亿元|订单|签约|投资|产能|投产|开工|建成|出口|产业化|应用落地|跨境支付|互联互通", content):
         impact = 14
     elif re.search(r"企业|产业|市场|产品|项目|重点任务", title + " " + summary):
-        impact = 7
+        impact = 8
 
     global_impact = 0
     if re.search(r"全球|世界|国际标准|国际组织|多国|国际合作|出口|海外市场|全球市场|跨境", content):
