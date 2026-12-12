@@ -90,51 +90,68 @@ def achievement_status(title, summary):
     return "政策/事件"
 
 def importance(title, summary, published, source_url=""):
-    """Rank discoveries by significance first, freshness second (0-100)."""
+    """Score substantive significance (0-100); freshness is a tie-break contribution, not the main signal."""
     content = title + " " + summary
     hours = max(0.0, (NOW - published).total_seconds() / 3600)
+    planned = bool(re.search(r"计划|拟|将于|预计|有望|目标是|规划建设|拟于|将启动", content))
+    underway = bool(re.search(r"正在建设|持续推进|加快推进|在建|试运行|开展试验|进入测试|建设中", content))
+    completed = bool(re.search(r"成功|实现|建成|投产|正式开通|正式上线|发布|突破|首个|首次|完成|验收|打通|发射成功|首飞", content))
 
     strategy = 0
     if re.search(r"国务院|中共中央|中央政治局|中央一号文件|国家战略|国家重大科技专项|国家级重大", content):
         strategy = 20
-    elif re.search(r"国家发展改革委|国家部委|国家政策|全国性|重大政策|重要部署", content):
-        strategy = 14
+    elif re.search(r"国家发展改革委|国家发改委|中国人民银行|人民银行|工业和信息化部|工信部|财政部|商务部|科技部|国家卫健委|国家金融监督管理总局|中国证监会|国家部委|重大政策|重要部署|全国性", content):
+        strategy = 15
     elif re.search(r"国家|全国|部委|政策|规划|条例|办法", title):
-        strategy = 7
+        strategy = 8
 
     innovation = 0
     if re.search(r"填补.{0,8}空白|打破.{0,8}垄断|世界首个|全球首个|国际首创|重大突破|核心技术突破|首次实现|首台套|首艘|首架|首颗", content):
         innovation = 25
-    elif re.search(r"技术突破|研制成功|验证成功|成功发射|成功下线|量产|临床试验|获批上市|自主研发|关键技术", content):
+    elif re.search(r"技术突破|研制成功|验证成功|成功发射|成功下线|量产|临床试验|获批上市|自主研发|关键技术|卫星星座|空间站|深空探测|载人航天", content):
         innovation = 18
-    elif re.search(r"突破|建成|投产|发布|上线|开通|获批|研发|实验|试验", content):
+    elif re.search(r"突破|建成|投产|发布|上线|开通|获批|研发|实验|试验|新成员|能力升级", content):
         innovation = 10
 
     impact = 0
     if re.search(r"万亿元|百亿元|重大项目|重大工程|大规模量产|规模化应用|重大订单|战略合作", content):
         impact = 20
-    elif re.search(r"亿元|订单|签约|投资|产能|投产|开工|建成|出口|产业化|应用落地", content):
+    elif re.search(r"亿元|订单|签约|投资|产能|投产|开工|建成|出口|产业化|应用落地|跨境支付|互联互通", content):
         impact = 14
-    elif re.search(r"企业|产业|市场|产品|项目", title):
-        impact = 6
+    elif re.search(r"企业|产业|市场|产品|项目|重点任务", title + " " + summary):
+        impact = 7
 
     global_impact = 0
-    if re.search(r"全球|世界|国际标准|国际组织|多国|国际合作|出口|海外市场|全球市场", content):
-        global_impact = 15
-    elif re.search(r"国际|国外|跨境|对外合作", content):
-        global_impact = 8
+    if re.search(r"全球|世界|国际标准|国际组织|多国|国际合作|出口|海外市场|全球市场|跨境", content):
+        global_impact = 10
+    elif re.search(r"国际|国外|对外合作", content):
+        global_impact = 5
 
     host = urlparse(source_url).hostname or ""
     if host.endswith(".gov.cn") or host == "gov.cn":
-        reliability = 10
-    elif host in {"www.xinhuanet.com", "xinhuanet.com", "www.news.cn", "news.cn", "www.chinanews.com.cn", "chinanews.com.cn"}:
-        reliability = 8
-    else:
         reliability = 5
+    elif host in {"www.xinhuanet.com", "xinhuanet.com", "www.news.cn", "news.cn", "www.chinanews.com.cn", "chinanews.com.cn"}:
+        reliability = 4
+    else:
+        reliability = 2
+
+    # Reward concrete institutional action, but do not treat future plans as completed results.
+    action = 0
+    formal_actor = bool(re.search(r"国务院|国家发展改革委|国家发改委|中国人民银行|人民银行|工信部|工业和信息化部|财政部|商务部|科技部|国家航天局|中国科学院|中国工程院|国家卫健委|证监会|国家金融监督管理总局|国家级科研机构", content))
+    action_verb = bool(re.search(r"发布|印发|部署|出台|获批|启动|建成|投产|上线|开通|首飞|发射|突破|签约|完成|验收|打通|实现", content))
+    if formal_actor and action_verb:
+        action = 10 if completed and not planned else 4 if planned else 7
+    elif action_verb:
+        action = 7 if completed and not planned else 3 if planned else 5
+    elif underway:
+        action = 3
+
+    domain_bonus = 0
+    if re.search(r"芯片|半导体|人工智能|大模型|量子|卫星|火箭|航空发动机|无人机|核聚变|基因|新药|高端装备|工业母机|储能|光伏|风电", content) and (action_verb or underway):
+        domain_bonus = 5
 
     freshness = 10 if hours <= 24 else 7 if hours <= 72 else 4 if hours <= 168 else 0
-    return min(100, strategy + innovation + impact + global_impact + reliability + freshness)
-
+    return min(100, strategy + innovation + impact + global_impact + reliability + freshness + action + domain_bonus)
 
 def priority_level(score):
     if score >= 80:
