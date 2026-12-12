@@ -149,7 +149,7 @@ def importance(title, summary, published, source_url=""):
         action = 3
 
     domain_bonus = 0
-    if re.search(r"芯片|半导体|人工智能|大模型|量子|卫星|火箭|航空发动机|无人机|核聚变|基因|新药|高端装备|工业母机|储能|光伏|风电", content) and (action_verb or underway):
+    if re.search(r"芯片|半导体|人工智能|大模型|量子|卫星|火箭|航空发动机|无人机|核聚变|基因|新药|高端装备|工业母机|储能|光伏|风电|种业|油菜|作物|育种|农业科技", content) and (action_verb or underway):
         domain_bonus = 5
     infrastructure_bonus = 8 if re.search(r"高铁|铁路|隧道|桥梁|水利枢纽|电网|港口|机场|交通枢纽", content) and action_verb else 0
 
